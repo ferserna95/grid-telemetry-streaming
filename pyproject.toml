@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gridtelemetry"
+version = "0.1.0"
+description = "Streaming telemetry for Colombia's power grid: simulator, Kafka/Kinesis transport, Spark detection"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Fernando Serna" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "pandas>=2.0"]
+
+[project.optional-dependencies]
+kafka = ["confluent-kafka>=2.4"]
+dev = ["pytest>=7", "confluent-kafka>=2.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: needs the Docker stack running (docker compose up)"]
+addopts = "-m 'not integration'"
