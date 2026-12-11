@@ -1,4 +1,4 @@
-"""Plot one simulated hour with every event type (light and dark versions).
+"""Plot one simulated hour with every event type.
 
     python scripts/plot_run.py
 """
@@ -25,8 +25,6 @@ MINUTES, SEED, RATE = 75, 26, 7
 THEMES = {
     "light": dict(bg="#ffffff", ink="#191919", ink2="#666666", grid="#e8e8e8", band="#fdeee3",
                   c1="#257de0", c2="#f47230", muted="#c9c9c9", limit="#999999"),
-    "dark": dict(bg="#0d1117", ink="#efefef", ink2="#9c9c9c", grid="#262c36", band="#3a2417",
-                 c1="#338ced", c2="#e76624", muted="#3d444d", limit="#7d8590"),
 }
 FONT = next((f for f in ("Segoe UI", "Inter", "Arial")
              if any(e.name == f for e in font_manager.fontManager.ttflist)), "DejaVu Sans")
@@ -133,7 +131,7 @@ def draw(df, events, name):
     fig.text(0.035, 0.02, "Simulated telemetry (substations S01-S10 are synthetic). Source: gridtelemetry, seed 26.",
              color=t["ink2"], fontsize=8)
     OUT.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT / f"simulated_hour_{name}.png")
+    fig.savefig(OUT / "simulated_hour.png")
     plt.close(fig)
 
 

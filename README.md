@@ -40,10 +40,7 @@ python -m gridtelemetry.producer --minutes 10 --speed 10   # 10 simulated minute
 | Kinetic energy of the grid, hour by hour | Same XM data through the inertia model of [power-system-stability](https://github.com/ferserna95/power-system-stability) |
 | Frequency and voltage limits | **CREG Resolution 025 of 1995** (Código de Redes), Operation Code 5.1: 59.80-60.20 Hz in normal operation, never below 57.5 Hz in transients; 90-110 % of nominal voltage at 115/230 kV and 90-105 % at 500 kV; no transformer overloads ([`limits.py`](src/gridtelemetry/limits.py)) |
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/simulated_hour_dark.png">
-  <img alt="One simulated hour: frequency drop after a 443 MW trip, voltage and loading events, two breaker openings" src="docs/figures/simulated_hour_light.png">
-</picture>
+<img alt="One simulated hour: frequency drop after a 443 MW trip, voltage and loading events, two breaker openings" src="docs/figures/simulated_hour.png">
 
 **Frequency** follows the swing equation of one aggregated machine, `M·dΔf/dt = −ΔP_lost + P_primary + P_secondary − D·Δf`, with `M = 2·E_k/f0` taken from the hourly kinetic energy. Governor response, load damping and AGC use typical textbook values (Kundur, 1994), not regulatory ones. Losing 450 MW at mid-morning inertia gives an initial RoCoF of −0.33 Hz/s, a nadir near 59.4 Hz about 3 s later, and a return to the normal band within a minute.
 
