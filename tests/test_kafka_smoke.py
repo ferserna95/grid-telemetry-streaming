@@ -58,3 +58,47 @@ def test_produce_and_consume_round_trip():
         consumer.close()
 
     assert sorted(r["seq"] for r in received) == list(range(20))
+
+
+def _consume_run(topic, run_id, expected, timeout_s=60):
+    s = Settings.from_env()
+    consumer = ck.Consumer({"bootstrap.servers": s.bootstrap_servers,
+                            "group.id": f"check-{uuid.uuid4()}", "auto.offset.reset": "earliest"})
+    consumer.subscribe([topic])
+    got = []
+    try:
+        for _ in range(timeout_s):
+            for m in consumer.consume(num_messages=5000, timeout=1.0):
+                if not m.error():
+                    body = json.loads(m.value())
+                    if body.get("run_id") == run_id:
+                        got.append((m.key().decode(), m.partition(), body))
+            if len(got) >= expected:
+                break
+    finally:
+        consumer.close()
+    return got
+
+
+def test_simulator_stream_round_trip():
+    from datetime import datetime
+
+    from gridtelemetry.grid import COLOMBIA_TZ
+    from gridtelemetry.producer import publish
+
+    start = datetime(2026, 3, 4, 10, 0, tzinfo=COLOMBIA_TZ)
+    summary = publish(minutes=3, speed=0, start=start, seed=21, events_per_hour=60)
+    tele = _consume_run("telemetry", summary["run_id"], summary["telemetry_messages"])
+    assert len(tele) == summary["telemetry_messages"] == 3 * 60 * 10
+
+    # each substation lives in exactly one partition, and its readings arrive in time order
+    parts = {}
+    for key, part, body in tele:
+        parts.setdefault(key, set()).add(part)
+    assert all(len(p) == 1 for p in parts.values())
+    for sub in parts:
+        ts = [b["epoch_ms"] for k, _, b in tele if k == sub]
+        assert ts == sorted(ts)
+
+    labels = _consume_run("ground-truth", summary["run_id"], summary["events"], timeout_s=20)
+    assert len(labels) == summary["events"]
