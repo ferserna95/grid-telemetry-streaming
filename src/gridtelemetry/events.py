@@ -61,7 +61,10 @@ def random_schedule(
             sub, dur = None, TRIP_LABEL_S
             mag = {"mw": round(float(rng.uniform(250, 600)), 1)}
         else:
-            s = substations[int(rng.integers(len(substations)))]
+            # a transformer outage is only modelled at 115 kV: larger substations are meshed (N-1),
+            # so opening one transformer there would not disconnect load
+            pool = [x for x in substations if x.nominal_kv == 115] if etype == BREAKER_OPEN else substations
+            s = pool[int(rng.integers(len(pool)))]
             sub = s.id
             if etype == UNDERVOLTAGE:
                 dur, mag = int(rng.integers(120, 601)), {"v_pu": round(float(rng.uniform(0.85, 0.885)), 3)}

@@ -189,3 +189,29 @@ def test_ground_truth_record_is_serialisable():
     import json
     rec = substation_event(ev.OVERLOAD, loading_pct=110.0).to_record()
     assert json.loads(json.dumps(rec))["scope"] == "S03"
+
+
+def test_breaker_open_raises_frequency_and_reconnection_restores_it():
+    e = substation_event(ev.BREAKER_OPEN, sub="S07", start_s=60, dur_s=180)
+    f = frame(GridSimulator(seed=13, frequency_params=FrequencyParams(noise_mw=0.0)), 500, [e])
+    f = f[f.substation == "S01"].freq_hz.to_numpy()
+    lost = 0.015 * SystemProfile().demand_mw(T0)
+    assert f[60:75].max() > 60.0 + 0.5 * lost / sum(FrequencyModel().gains(10_000))
+    assert f[60:240].max() < F_NORMAL_MAX_HZ          # ~150 MW: a small, in-band rise
+    assert f[240:255].min() < 60.0                    # load comes back: frequency dips
+    assert abs(f[-1] - 60.0) < 0.01
+
+
+def test_breaker_events_only_at_115kv():
+    sched = GridSimulator(seed=14).schedule(T0, 24 * 3600, events_per_hour=12)
+    subs = {s.id: s.nominal_kv for s in default_substations()}
+    assert {subs[x.substation] for x in sched if x.event_type == ev.BREAKER_OPEN} == {115.0}
+
+
+def test_tripped_inertia_is_redispatched():
+    m = FrequencyModel(FrequencyParams(noise_mw=0.0), np.random.default_rng(0))
+    m.trip(450.0)
+    lost0 = m.ek_lost
+    for _ in range(3600):
+        m.step(40_000, 10_000)
+    assert m.ek_lost < 0.05 * lost0

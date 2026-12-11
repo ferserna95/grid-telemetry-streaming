@@ -30,6 +30,7 @@ class FrequencyParams:
     noise_mw: float = 15.0              # std of random load fluctuations
     noise_time_s: float = 30.0          # correlation time of those fluctuations
     substeps: int = 10                  # integration steps per second
+    redispatch_time_s: float = 900.0    # tripped inertia is replaced by other units over ~15 min
 
 
 class FrequencyModel:
@@ -47,6 +48,10 @@ class FrequencyModel:
         """Lose ``mw`` of generation, and the kinetic energy of that unit (H·S)."""
         self.p_lost += mw
         self.ek_lost += h_s * mw / power_factor
+
+    def load_step(self, mw: float) -> None:
+        """Demand changes by ``mw`` (negative = load disconnected, which pushes frequency up)."""
+        self.p_lost += mw
 
     def gains(self, load_mw: float) -> tuple[float, float]:
         k_primary = self.p.primary_fraction * load_mw / (self.p.droop * F_NOMINAL_HZ)  # MW/Hz
@@ -67,6 +72,7 @@ class FrequencyModel:
             self.df += h * imbalance / m
             self.p_primary += h * (-k_primary * self.df - self.p_primary) / p.governor_time_s
             self.p_secondary += h * (-ki * self.df)
+        self.ek_lost *= float(np.exp(-dt / p.redispatch_time_s))
         return F_NOMINAL_HZ + self.df
 
     def initial_rocof(self, mw: float, ek_mws: float) -> float:

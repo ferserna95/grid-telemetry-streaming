@@ -40,6 +40,11 @@ python -m gridtelemetry.producer --minutes 10 --speed 10   # 10 simulated minute
 | Kinetic energy of the grid, hour by hour | Same XM data through the inertia model of [power-system-stability](https://github.com/ferserna95/power-system-stability) |
 | Frequency and voltage limits | **CREG Resolution 025 of 1995** (Código de Redes), Operation Code 5.1: 59.80-60.20 Hz in normal operation, never below 57.5 Hz in transients; 90-110 % of nominal voltage at 115/230 kV and 90-105 % at 500 kV; no transformer overloads ([`limits.py`](src/gridtelemetry/limits.py)) |
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/simulated_hour_dark.png">
+  <img alt="One simulated hour: frequency drop after a 443 MW trip, voltage and loading events, two breaker openings" src="docs/figures/simulated_hour_light.png">
+</picture>
+
 **Frequency** follows the swing equation of one aggregated machine, `M·dΔf/dt = −ΔP_lost + P_primary + P_secondary − D·Δf`, with `M = 2·E_k/f0` taken from the hourly kinetic energy. Governor response, load damping and AGC use typical textbook values (Kundur, 1994), not regulatory ones. Losing 450 MW at mid-morning inertia gives an initial RoCoF of −0.33 Hz/s, a nadir near 59.4 Hz about 3 s later, and a return to the normal band within a minute.
 
 **Events** are injected at random and published as labels on `ground-truth`, so detection can be scored later:
@@ -49,7 +54,7 @@ python -m gridtelemetry.producer --minutes 10 --speed 10   # 10 simulated minute
 | `generation_trip` | whole grid | 250-600 MW lost: frequency drop, nadir and recovery |
 | `undervoltage` / `overvoltage` | one substation | voltage outside the CREG band for 2-10 minutes |
 | `overload` | one substation | transformer loading 105-125 % for 10-30 minutes |
-| `breaker_open` | one substation | breaker open, power and current at zero |
+| `breaker_open` | one 115 kV substation | breaker open, power and current at zero; losing that load pushes frequency up, reconnecting it pulls it down |
 
 The test suite checks the physics: the initial RoCoF matches `ΔP·f0 / 2E_k`, the quasi-steady deviation matches the primary response, the worst trip at the lowest inertia of the week stays above 57.5 Hz, normal operation never leaves the CREG bands, and `I = S / (√3·V)` holds for every reading.
 

@@ -54,13 +54,23 @@ class GridSimulator:
             raise ValueError("start must be timezone-aware")
         events = list(events or [])
         tripped = set()
+        shed: dict[str, float] = {}   # breaker events in progress -> MW disconnected
+        share = {s.id: s.demand_share for s in self.substations}
         for k in range(duration_s):
             t = start + timedelta(seconds=k)
+            demand = self.profile.demand_mw(t)
             for e in events:
                 if e.event_type == ev.GENERATION_TRIP and e.event_id not in tripped and t >= e.start:
                     self.freq.trip(e.magnitude["mw"])
                     tripped.add(e.event_id)
-            demand = self.profile.demand_mw(t)
+                elif e.event_type == ev.BREAKER_OPEN:
+                    # the substation's load disconnects (frequency rises) and reconnects at the end
+                    if e.active(t) and e.event_id not in shed:
+                        shed[e.event_id] = share[e.substation] * demand
+                        self.freq.load_step(-shed[e.event_id])
+                    elif not e.active(t) and shed.get(e.event_id):
+                        self.freq.load_step(shed[e.event_id])
+                        shed[e.event_id] = 0.0
             f_sys = self.freq.step(self.profile.kinetic_energy_mws(t), demand)
             active = [e for e in events if e.substation and e.active(t)]
             yield t, [self._reading(s, t, demand, f_sys, active) for s in self.substations]
