@@ -15,6 +15,7 @@ dependencies = ["numpy>=1.24", "pandas>=2.0", "jsonschema>=4.18"]
 [project.optional-dependencies]
 kafka = ["confluent-kafka>=2.4"]
 plot = ["matplotlib"]
+spark = ["pyspark==3.5.3"]
 dev = ["pytest>=7", "confluent-kafka>=2.4"]
 
 [tool.setuptools.packages.find]
@@ -25,5 +26,8 @@ gridtelemetry = ["schemas/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["integration: needs the Docker stack running (docker compose up)"]
-addopts = "-m 'not integration'"
+markers = [
+  "integration: needs the Docker stack running (docker compose up)",
+  "spark: needs PySpark and Java (run inside the spark container, or in CI)",
+]
+addopts = "-m 'not integration and not spark'"

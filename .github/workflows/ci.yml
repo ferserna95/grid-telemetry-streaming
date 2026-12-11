@@ -32,7 +32,34 @@ jobs:
         run: |
           docker compose up -d kafka
           docker compose run --rm kafka-init
-      - run: pytest -q -m integration
+      - run: pytest -q -m "integration and not spark"
+      - name: Broker logs on failure
+        if: failure()
+        run: docker compose logs kafka | tail -n 200
+      - if: always()
+        run: docker compose down -v
+
+  spark:
+    # Detection rules on batch DataFrames, then the full pipeline:
+    # simulator -> Kafka -> Spark Structured Streaming -> Iceberg tables + alerts topic.
+    runs-on: ubuntu-latest
+    needs: unit
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: pip install -e ".[dev,spark]"
+      - name: Start Kafka and create topics
+        run: |
+          docker compose up -d kafka
+          docker compose run --rm kafka-init
+      - run: pytest -q -s -m spark
       - name: Broker logs on failure
         if: failure()
         run: docker compose logs kafka | tail -n 200

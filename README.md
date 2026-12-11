@@ -20,7 +20,7 @@ docker compose --profile test run --rm tests   # same checks from inside Docker 
 | Topic | Partitions | Content |
 |---|---|---|
 | `telemetry` | 6 | One reading per device per second, keyed by substation |
-| `alerts` | 3 | Events detected by the stream processor |
+| `alerts` | 3 | Alerts from the stream processor, keyed by scope (substation or `SIN`) |
 | `ground-truth` | 1 | Labels of the events the simulator injected, used to score detection |
 | `telemetry-dlq` | 1 | Dead letters: messages a consumer could not parse or validate, with the reason in the headers |
 
@@ -74,6 +74,36 @@ python -m gridtelemetry.consumer --db data/telemetry.sqlite
 ```
 
 **Tested against the real broker:** the archiver is killed after writing a batch but before committing it, then restarted in the same consumer group. The batch is read twice, the key absorbs the replay, and the archive ends with exactly the 3,000 readings that were published, consumer lag 0, and the three malformed messages in the dead-letter topic ([`test_kafka_delivery.py`](tests/test_kafka_delivery.py)).
+
+## Stream processing (Spark Structured Streaming)
+
+[`streaming/job.py`](src/gridtelemetry/streaming/job.py) reads the `telemetry` topic and runs three queries, each with its own checkpoint, so a restart resumes where it stopped:
+
+| Query | Output | Write |
+|---|---|---|
+| `raw` | every reading → Iceberg `lake.grid.telemetry_raw` | Iceberg streaming sink (exactly once) |
+| `minute` | 1-minute aggregates per substation → `lake.grid.telemetry_1min`; the alerts they fire → `lake.grid.alerts` and topic `alerts` | `MERGE` on the key (idempotent); alerts carry a deterministic `alert_id` |
+| `quarter` | 15-minute aggregates → `lake.grid.telemetry_15min` | Iceberg streaming sink |
+
+Windows are on **event time** with a 30 s watermark. The Iceberg tables live in a local folder (`data/warehouse`, Hadoop catalog); on AWS the same tables go to S3.
+
+```bash
+docker compose --profile spark up -d spark                       # runs continuously, a micro-batch every 30 s
+docker compose --profile spark run --rm spark pytest -m spark    # rule tests + end-to-end pipeline
+```
+
+**Detection rules** ([`transforms.py`](src/gridtelemetry/streaming/transforms.py)), evaluated per substation and minute:
+
+| Alert | Fires when | Limit from |
+|---|---|---|
+| `undervoltage` / `overvoltage` | voltage outside the band for ≥ 45 s of the minute | CREG 025/1995: 0.90-1.10 pu (115/230 kV), 0.90-1.05 pu (500 kV) |
+| `overload` | loading above 100 % for ≥ 45 s of the minute | CREG 025/1995: no transformer overloads |
+| `breaker_open` | breaker open for ≥ 10 s of the minute | breaker state |
+| `generation_trip` | grid frequency below 59.75 Hz | calibrated: the smallest modelled trip reaches 59.71 Hz; reconnecting the largest 115 kV load never goes below 59.81 Hz |
+
+**Tested:** on batch DataFrames, each injected event is detected inside its own window and a quiet hour raises nothing. End to end against Kafka: 20 simulated minutes (12,000 readings) arrive in the raw table, all 190 closed minute windows are written, every closed event is detected with no false alarm, the alerts table matches the `alerts` topic, and a restart from the checkpoints writes nothing twice.
+
+**What the tests caught.** With a per-batch cap (`maxOffsetsPerTrigger`), Spark splits each batch between partitions by backlog, not by event time. While catching up, one partition ran minutes ahead, pushed the watermark forward, and the other partitions' windows were dropped as late (50 of 190 written). The job now reads the backlog without a cap unless asked, and the end-to-end test reads only its own run.
 
 ## Data and standards
 

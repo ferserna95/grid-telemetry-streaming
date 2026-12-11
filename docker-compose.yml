@@ -53,6 +53,24 @@ services:
     mem_limit: 256m
     restart: "no"
 
+  spark:
+    # Stream processor (phase 3). Start with: docker compose --profile spark up -d spark
+    profiles: ["spark"]
+    build: infra/spark
+    image: grid-telemetry-spark:3.5.3
+    container_name: gt-spark
+    depends_on:
+      kafka:
+        condition: service_healthy
+    working_dir: /app
+    volumes:
+      - .:/app
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:19092
+      SPARK_DRIVER_MEMORY: 768m
+    command: ["python", "-m", "gridtelemetry.streaming.job", "--interval", "30 seconds"]
+    mem_limit: 1400m
+
   grafana:
     image: grafana/grafana-oss:11.3.0
     container_name: gt-grafana
