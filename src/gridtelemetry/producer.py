@@ -6,6 +6,8 @@
 * ``telemetry``: one message per substation per simulated second, keyed by substation
   (so each substation's readings stay ordered within one partition).
 * ``ground-truth``: one message per injected event, published when the event starts.
+
+Every message is checked against its JSON Schema (``schemas/``) before it is sent.
 """
 
 from __future__ import annotations
@@ -17,6 +19,7 @@ import uuid
 from datetime import datetime
 
 from gridtelemetry.config import Settings
+from gridtelemetry.contracts import check
 from gridtelemetry.grid import COLOMBIA_TZ
 from gridtelemetry.simulator import GridSimulator
 
@@ -41,6 +44,7 @@ def publish(
     events_per_hour: float = 6.0,
     settings: Settings | None = None,
     producer=None,
+    validate: bool = True,
 ) -> dict:
     """Run the simulator and publish everything. Returns a summary of what was sent."""
     settings = settings or Settings.from_env()
@@ -64,11 +68,16 @@ def publish(
         while pending and pending[0].start <= t:
             e = pending.pop(0)
             rec = e.to_record() | {"run_id": run_id}
+            if validate:
+                check("ground-truth", rec)
             producer.produce(settings.topics.ground_truth, key=rec["scope"], value=json.dumps(rec),
                              on_delivery=on_delivery)
         for r in readings:
+            r = r | {"run_id": run_id}
+            if validate:  # never publish a message that breaks the contract
+                check("telemetry", r)
             producer.produce(settings.topics.telemetry, key=r["substation"],
-                             value=json.dumps(r | {"run_id": run_id}), on_delivery=on_delivery)
+                             value=json.dumps(r), on_delivery=on_delivery)
             sent += 1
         producer.poll(0)
         if speed > 0:  # pace the stream: ``speed`` simulated seconds per real second

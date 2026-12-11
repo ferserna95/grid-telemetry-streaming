@@ -46,6 +46,7 @@ services:
         $$T --bootstrap-server $$B --create --if-not-exists --topic telemetry    --partitions 6 --replication-factor 1 --config retention.ms=604800000
         $$T --bootstrap-server $$B --create --if-not-exists --topic alerts       --partitions 3 --replication-factor 1 --config retention.ms=2592000000
         $$T --bootstrap-server $$B --create --if-not-exists --topic ground-truth --partitions 1 --replication-factor 1 --config retention.ms=2592000000
+        $$T --bootstrap-server $$B --create --if-not-exists --topic telemetry-dlq --partitions 1 --replication-factor 1 --config retention.ms=2592000000
         $$T --bootstrap-server $$B --list
     environment:
       KAFKA_HEAP_OPTS: "-Xmx128m"

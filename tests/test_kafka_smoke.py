@@ -15,7 +15,18 @@ try:
 except ImportError as exc:  # not installed, or its native library failed to load
     pytest.skip(f"confluent-kafka unavailable: {exc}", allow_module_level=True)
 
-EXPECTED_TOPICS = {"telemetry": 6, "alerts": 3, "ground-truth": 1}
+def _json(m) -> dict:
+    """Body of a message as a dict; {} for errors and for messages other tests left on purpose."""
+    if m.error():
+        return {}
+    try:
+        body = json.loads(m.value())
+    except ValueError:
+        return {}
+    return body if isinstance(body, dict) else {}
+
+
+EXPECTED_TOPICS = {"telemetry": 6, "alerts": 3, "ground-truth": 1, "telemetry-dlq": 1}
 
 
 def test_topics_exist_with_expected_partitions():
@@ -43,15 +54,11 @@ def test_produce_and_consume_round_trip():
     received = []
     try:
         for _ in range(60):
-            m = consumer.poll(1.0)
-            if m is None or m.error():
-                if len(received) == len(sent):
-                    break
-                continue
-            body = json.loads(m.value())
-            if body.get("run") == run:
-                received.append(body)
-                assert m.key().decode() == body["substation"]
+            for m in consumer.consume(num_messages=5000, timeout=1.0):
+                body = _json(m)
+                if body.get("run") == run:
+                    received.append(body)
+                    assert m.key().decode() == body["substation"]
             if len(received) == len(sent):
                 break
     finally:
@@ -69,10 +76,9 @@ def _consume_run(topic, run_id, expected, timeout_s=60):
     try:
         for _ in range(timeout_s):
             for m in consumer.consume(num_messages=5000, timeout=1.0):
-                if not m.error():
-                    body = json.loads(m.value())
-                    if body.get("run_id") == run_id:
-                        got.append((m.key().decode(), m.partition(), body))
+                body = _json(m)
+                if body.get("run_id") == run_id:
+                    got.append((m.key().decode(), m.partition(), body))
             if len(got) >= expected:
                 break
     finally:

@@ -11,6 +11,7 @@ class Topics:
     telemetry: str = "telemetry"        # one reading per device per second, keyed by substation
     alerts: str = "alerts"              # detections emitted by the stream processor
     ground_truth: str = "ground-truth"  # labels of the events the simulator injected
+    dead_letter: str = "telemetry-dlq"  # messages a consumer could not parse or validate
 
 
 @dataclass(frozen=True)
@@ -26,5 +27,6 @@ class Settings:
                 telemetry=os.environ.get("TOPIC_TELEMETRY", Topics.telemetry),
                 alerts=os.environ.get("TOPIC_ALERTS", Topics.alerts),
                 ground_truth=os.environ.get("TOPIC_GROUND_TRUTH", Topics.ground_truth),
+                dead_letter=os.environ.get("TOPIC_DEAD_LETTER", Topics.dead_letter),
             ),
         )

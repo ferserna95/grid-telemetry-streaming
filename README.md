@@ -22,6 +22,7 @@ docker compose --profile test run --rm tests   # same checks from inside Docker 
 | `telemetry` | 6 | One reading per device per second, keyed by substation |
 | `alerts` | 3 | Events detected by the stream processor |
 | `ground-truth` | 1 | Labels of the events the simulator injected, used to score detection |
+| `telemetry-dlq` | 1 | Dead letters: messages a consumer could not parse or validate, with the reason in the headers |
 
 Grafana: http://localhost:3000
 
@@ -54,6 +55,25 @@ python -m gridtelemetry.producer --minutes 10 --speed 10   # 10 simulated minute
 | `breaker_open` | one 115 kV substation | breaker open, power and current at zero; losing that load pushes frequency up, reconnecting it pulls it down |
 
 The test suite checks the physics: the initial RoCoF matches `ΔP·f0 / 2E_k`, the quasi-steady deviation matches the primary response, the worst trip at the lowest inertia of the week stays above 57.5 Hz, normal operation never leaves the CREG bands, and `I = S / (√3·V)` holds for every reading.
+
+## Delivery guarantees
+
+**Data contracts.** Every message has a JSON Schema ([`telemetry`](src/gridtelemetry/schemas/telemetry.schema.json), [`ground-truth`](src/gridtelemetry/schemas/ground_truth.schema.json)): types, units, voltage levels, Colombian local time. The producer refuses to publish a message that breaks it.
+
+**Producer.** Idempotent with `acks=all`: retries cannot create duplicates or reorder a substation's readings.
+
+**Consumer** ([`consumer.py`](src/gridtelemetry/consumer.py)) archives the stream into SQLite, at least once, into an idempotent sink:
+
+1. read a batch with auto-commit off;
+2. validate each message; anything broken goes to `telemetry-dlq` with the reason and its original topic/partition/offset;
+3. write the valid readings in one transaction, keyed by `(run_id, substation, epoch_ms)`;
+4. only then commit the offsets.
+
+```bash
+python -m gridtelemetry.consumer --db data/telemetry.sqlite
+```
+
+**Tested against the real broker:** the archiver is killed after writing a batch but before committing it, then restarted in the same consumer group. The batch is read twice, the key absorbs the replay, and the archive ends with exactly the 3,000 readings that were published, consumer lag 0, and the three malformed messages in the dead-letter topic ([`test_kafka_delivery.py`](tests/test_kafka_delivery.py)).
 
 ## Data and standards
 

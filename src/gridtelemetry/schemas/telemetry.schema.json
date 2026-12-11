@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ferserna95/grid-telemetry-streaming/schemas/telemetry.schema.json",
+  "title": "Substation telemetry reading",
+  "description": "One reading per substation per second, published to the telemetry topic keyed by substation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ts", "epoch_ms", "substation", "nominal_kv", "v_kv", "v_pu", "p_mw", "q_mvar",
+               "i_a", "loading_pct", "freq_hz", "breaker_closed", "run_id"],
+  "properties": {
+    "ts": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}-05:00$",
+           "description": "Colombia local time, ISO 8601 with offset"},
+    "epoch_ms": {"type": "integer", "minimum": 0},
+    "substation": {"type": "string", "pattern": "^S\\d{2}$"},
+    "nominal_kv": {"type": "number", "enum": [115, 230, 500]},
+    "v_kv": {"type": "number", "minimum": 0},
+    "v_pu": {"type": "number", "minimum": 0, "maximum": 1.5},
+    "p_mw": {"type": "number", "minimum": 0},
+    "q_mvar": {"type": "number"},
+    "i_a": {"type": "number", "minimum": 0},
+    "loading_pct": {"type": "number", "minimum": 0, "maximum": 300},
+    "freq_hz": {"type": "number", "minimum": 55, "maximum": 65},
+    "breaker_closed": {"type": "boolean"},
+    "run_id": {"type": "string", "minLength": 1}
+  }
+}
