@@ -68,6 +68,9 @@ def build_spark(warehouse: str, master: str | None = None) -> SparkSession:
         .config(f"spark.sql.catalog.{CATALOG}", "org.apache.iceberg.spark.SparkCatalog")
         .config(f"spark.sql.catalog.{CATALOG}.type", "hadoop")
         .config(f"spark.sql.catalog.{CATALOG}.warehouse", warehouse)
+        # foreachBatch runs on a cloned session; with the catalog cache on (30 s), the main session
+        # keeps reading the table version it loaded before the MERGE commits.
+        .config(f"spark.sql.catalog.{CATALOG}.cache-enabled", "false")
         .config("spark.sql.session.timeZone", "America/Bogota")
         .config("spark.sql.shuffle.partitions", "4")
         .config("spark.driver.memory", os.environ.get("SPARK_DRIVER_MEMORY", "768m"))
