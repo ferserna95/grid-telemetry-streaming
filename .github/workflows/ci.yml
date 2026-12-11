@@ -55,6 +55,18 @@ jobs:
           distribution: temurin
           java-version: "17"
       - run: pip install -e ".[dev,spark]"
+      - name: Cache Spark connector jars
+        uses: actions/cache@v4
+        with:
+          path: ~/.ivy2
+          key: ivy-spark-3.5.3-kafka-iceberg-1.6.1
+      - name: Fetch Spark connectors (Kafka, Iceberg), with retries
+        run: |
+          for i in 1 2 3 4 5; do
+            python -c "from pyspark.sql import SparkSession; from gridtelemetry.streaming.job import PACKAGES; SparkSession.builder.master('local[1]').config('spark.jars.packages', PACKAGES).getOrCreate().stop()" && exit 0
+            echo "attempt $i failed, retrying in $((i * 15)) s"; sleep $((i * 15))
+          done
+          exit 1
       - name: Start Kafka and create topics
         run: |
           docker compose up -d kafka
