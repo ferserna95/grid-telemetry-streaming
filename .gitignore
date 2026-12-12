@@ -6,3 +6,4 @@ __pycache__/
 data/warehouse/
 data/checkpoints/
 data/*.sqlite
+_site/

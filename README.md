@@ -2,6 +2,8 @@
 
 **Real-time telemetry for Colombia's power grid: a physics-based substation simulator, Kafka (local) and Kinesis (AWS) transport, and Spark Structured Streaming that detects grid events as they happen.**
 
+📊 **[Live dashboard](https://ferserna95.github.io/grid-telemetry-streaming/)**: one complete run of the pipeline, and how well the detection does.
+
 > 🚧 Work in progress. This README grows phase by phase.
 
 ## Run it locally
@@ -9,7 +11,7 @@
 Requires Docker Desktop and Python 3.10+. The stack is sized for an 8 GB laptop.
 
 ```bash
-docker compose up -d kafka grafana      # broker + dashboards
+docker compose up -d kafka postgres grafana   # broker, serving layer, dashboards
 docker compose run --rm kafka-init      # create topics
 pip install -e ".[dev]"
 pytest                                  # unit tests
@@ -77,13 +79,14 @@ python -m gridtelemetry.consumer --db data/telemetry.sqlite
 
 ## Stream processing (Spark Structured Streaming)
 
-[`streaming/job.py`](src/gridtelemetry/streaming/job.py) reads the `telemetry` topic and runs three queries, each with its own checkpoint, so a restart resumes where it stopped:
+[`streaming/job.py`](src/gridtelemetry/streaming/job.py) reads Kafka and runs four queries, each with its own checkpoint, so a restart resumes where it stopped:
 
 | Query | Output | Write |
 |---|---|---|
 | `raw` | every reading → Iceberg `lake.grid.telemetry_raw` | Iceberg streaming sink (exactly once) |
 | `minute` | 1-minute aggregates per substation → `lake.grid.telemetry_1min`; the alerts they fire → `lake.grid.alerts` and topic `alerts` | `MERGE` on the key (idempotent); alerts carry a deterministic `alert_id` |
 | `quarter` | 15-minute aggregates → `lake.grid.telemetry_15min` | Iceberg streaming sink |
+| `labels` | the injected-event labels (topic `ground-truth`) → `lake.grid.ground_truth` | `MERGE` on the key |
 
 Windows are on **event time** with a 30 s watermark. The Iceberg tables live in a local folder (`data/warehouse`, Hadoop catalog); on AWS the same tables go to S3.
 
@@ -143,9 +146,33 @@ docker compose --profile spark run --rm spark python -m gridtelemetry.streaming.
 python scripts/plot_evaluation.py
 ```
 
+## Dashboards
+
+Two views of the same pipeline:
+
+| | Where | Data | For |
+|---|---|---|---|
+| **Grafana** | http://localhost:3000, local | live: refreshes every 10 s | watching the stream as it runs |
+| **Static dashboard** | [GitHub Pages](https://ferserna95.github.io/grid-telemetry-streaming/) | one complete run, committed | anyone, without running anything |
+
+**Grafana** reads a Postgres serving layer. The `minute` and `labels` queries upsert each micro-batch's 1-minute aggregates, alerts and event labels into Postgres (`ON CONFLICT DO NOTHING`, so replayed batches change nothing); Iceberg keeps the full history. The dashboard is provisioned from code ([`build_grafana_dashboard.py`](scripts/build_grafana_dashboard.py)) and shows system frequency, voltage and loading per substation against the CREG limits, every injected event with whether it was detected and how long it took, and the latest alerts.
+
+```bash
+docker compose up -d kafka postgres grafana && docker compose run --rm kafka-init
+docker compose --profile spark up -d spark
+docker compose --profile spark run --rm --no-deps spark python -m gridtelemetry.producer --minutes 10 --speed 1 --events-per-hour 40
+```
+
+**The static dashboard** is built from a real run: [`snapshot.py`](src/gridtelemetry/streaming/snapshot.py) publishes an hour of telemetry to Kafka, runs the streaming job over exactly that run, and exports what it wrote to Iceberg ([`docs/snapshot/run.json`](docs/snapshot/run.json)). [`build_site.py`](scripts/build_site.py) puts it into one HTML page with the detection-quality results; a workflow publishes it to GitHub Pages.
+
+```bash
+docker compose --profile spark run --rm --no-deps -e POSTGRES_DSN= spark python -m gridtelemetry.streaming.snapshot
+python scripts/build_site.py      # -> _site/index.html
+```
+
 ## Data and standards
 
-Colombia only. Hourly demand comes from XM (the grid operator); frequency and voltage limits come from CREG regulation (Código de Redes); transformer thermal behaviour follows IEC 60076-7. Second-by-second substation measurements are not public in Colombia, so the telemetry is **simulated** on top of those real inputs, and every injected event is labelled so detection can be measured.
+Colombia only. Hourly demand comes from XM (the grid operator); frequency, voltage and loading limits come from CREG regulation (Código de Redes). Second-by-second substation measurements are not public in Colombia, so the telemetry is **simulated** on top of those real inputs, and every injected event is labelled so detection can be measured.
 
 ## License
 

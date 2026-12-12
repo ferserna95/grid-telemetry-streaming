@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid Telemetry Streaming · dashboard</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f7f7f8; --ink: #191919; --ink2: #5f5f5f; --ink3: #8e8e8e;
+    --grid: #e8e8e8; --blue: #257de0; --blue-soft: #cfe3fa; --orange: #f47230; --orange-soft: #fde1d2;
+    --band: #f1f1f1;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 "Segoe UI", Inter, system-ui, -apple-system, Arial, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 56px; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  h2 { font-size: 18px; margin: 40px 0 4px; }
+  p.lead { color: var(--ink2); margin: 0 0 4px; max-width: 820px; }
+  p.note { color: var(--ink2); font-size: 13px; margin: 4px 0 12px; }
+  a { color: var(--blue); }
+  .meta { color: var(--ink3); font-size: 13px; margin-top: 8px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 20px 0 8px; }
+  .kpi { background: var(--surface); border-radius: 10px; padding: 14px 16px; }
+  .kpi .label { color: var(--ink2); font-size: 13px; }
+  .kpi .value { font-size: 28px; font-weight: 600; line-height: 1.2; margin-top: 2px; }
+  .kpi .sub { color: var(--ink3); font-size: 12px; }
+  .chart { position: relative; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  svg text { font-family: inherit; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--ink2); margin: 6px 0 0; }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px;
+                         margin-right: 6px; vertical-align: -1px; background: var(--c); border: var(--b, none); }
+  #tip { position: fixed; pointer-events: none; background: #fff; border: 1px solid var(--grid); border-radius: 8px;
+         box-shadow: 0 4px 16px rgba(0,0,0,.08); padding: 8px 10px; font-size: 13px; line-height: 1.4;
+         color: var(--ink); opacity: 0; transition: opacity .08s; max-width: 280px; z-index: 10; }
+  #tip b { font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 8px; }
+  th, td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--ink2); font-weight: 600; font-size: 13px; }
+  tr.total td { font-weight: 600; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .scroll { overflow-x: auto; }
+  img.figure { width: 100%; border: 1px solid var(--grid); border-radius: 8px; margin-top: 12px; }
+  footer { color: var(--ink3); font-size: 13px; margin-top: 48px; border-top: 1px solid var(--grid); padding-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>⚡ Grid Telemetry Streaming</h1>
+  <p class="lead">Simulated telemetry from ten Colombian transmission substations goes through Apache Kafka into
+    Spark Structured Streaming, which detects violations of the CREG operating limits in real time. This page shows
+    one complete run of that pipeline, and how well the detection does.</p>
+  <div class="meta" id="meta"></div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <h2>System frequency</h2>
+  <p class="note">Lowest and highest reading in each minute. Grey band: CREG normal operation, 59.80–60.20 Hz.
+    Dashed line: the 59.75 Hz threshold that raises a generation-trip alert.</p>
+  <div class="chart" id="freq"></div>
+  <div class="legend">
+    <span style="--c: var(--blue)">lowest in the minute</span>
+    <span style="--c: var(--blue-soft)">highest in the minute</span>
+  </div>
+
+  <h2>Injected events and alerts</h2>
+  <p class="note">Bars: events the simulator injected (ground truth). Ticks: the minutes in which the stream
+    processor raised an alert for that substation. Hover for details.</p>
+  <div class="chart" id="timeline"></div>
+  <div class="legend">
+    <span style="--c: var(--blue-soft)">event, detected</span>
+    <span style="--c: var(--orange-soft); --b: 1.5px solid var(--orange)">event, missed</span>
+    <span style="--c: #fff; --b: 1.5px dashed var(--ink3)">event still open when the run ended</span>
+    <span style="--c: var(--blue)">alert (one minute)</span>
+  </div>
+
+  <h2>Substations in this run</h2>
+  <p class="note">Extremes over the run. CREG limits: 0.90–1.10 pu at 115/230 kV, 0.90–1.05 pu at 500 kV;
+    no transformer overloads.</p>
+  <div class="scroll"><table id="subs"></table></div>
+
+  <h2>Detection quality</h2>
+  <p class="note" id="evalnote"></p>
+  <div class="scroll"><table id="eval"></table></div>
+  <img class="figure" src="detection_limits.png" alt="Where detection breaks: misses by event duration and by trip size">
+
+  <h2>How fast</h2>
+  <div class="scroll"><table id="latency"></table></div>
+
+  <footer>
+    Telemetry is simulated: substations S01–S10 are synthetic. Demand and grid inertia follow XM data
+    (Colombia's system operator); limits come from CREG Resolution 025 of 1995 (Código de Redes).
+    Source code, tests and methods: <a href="https://github.com/ferserna95/grid-telemetry-streaming">github.com/ferserna95/grid-telemetry-streaming</a>.
+  </footer>
+</main>
+<div id="tip"></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const run = DATA.run, evaln = DATA.evaluation, lat = DATA.latency;
+const NS = "http://www.w3.org/2000/svg";
+const TZ = "America/Bogota";
+const NAMES = {generation_trip: "Generation trip", undervoltage: "Undervoltage", overvoltage: "Overvoltage",
+               overload: "Overload", breaker_open: "Breaker open", all: "All events"};
+
+const fmtTime = d => d.toLocaleTimeString("en-GB", {timeZone: TZ, hour: "2-digit", minute: "2-digit"});
+const fmtFull = d => d.toLocaleString("en-GB", {timeZone: TZ, day: "numeric", month: "short", year: "numeric",
+                                               hour: "2-digit", minute: "2-digit"});
+const pct = x => x == null ? "–" : Math.round(100 * x) + " %";
+const el = (tag, attrs = {}, parent) => {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+};
+const tip = document.getElementById("tip");
+function showTip(html, ev) {
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const x = Math.min(ev.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
+  const y = ev.clientY + 14 + tip.offsetHeight > window.innerHeight ? ev.clientY - tip.offsetHeight - 10 : ev.clientY + 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+const hideTip = () => { tip.style.opacity = 0; };
+function magnitude(e) {
+  const m = e.magnitude || {};
+  if (m.mw != null) return `${m.mw} MW lost`;
+  if (m.v_pu != null) return `voltage ${m.v_pu} pu`;
+  if (m.loading_pct != null) return `loading ${m.loading_pct} %`;
+  return "breaker open";
+}
+
+// ---------------------------------------------------------------- header + KPIs
+const s = run.summary;
+document.getElementById("meta").textContent =
+  `Run ${run.run_id} · ${run.minutes} simulated minutes from ${fmtFull(new Date(run.start))} (Colombia time) · ` +
+  `${run.readings.toLocaleString("en")} readings · generated ${fmtFull(new Date(run.generated))}`;
+const live = lat.find(r => r.label === "trigger 10 s") || lat[lat.length - 1];
+const std = evaln.scenarios.standard.by_type.all, hard = evaln.scenarios.hard.by_type.all;
+const kpis = [
+  ["Events injected", s.events, `${s.open} still open at the end`],
+  ["Detected", s.detected, `${s.missed} missed`],
+  ["False alarms", s.false_alarms, `of ${s.alerts} alerts`],
+  ["Recall, standard", pct(std.recall), `${std.detected}/${std.events} events, ${evaln.hours} h`],
+  ["Recall, hard", pct(hard.recall), `${hard.detected}/${hard.events} events, ${evaln.hours} h`],
+  ["Pipeline delay", live ? Math.round(live.delay_s_median) + " s" : "–", "median, minute close → alert"],
+];
+document.getElementById("kpis").innerHTML = kpis.map(([l, v, sub]) =>
+  `<div class="kpi"><div class="label">${l}</div><div class="value">${v}</div><div class="sub">${sub}</div></div>`).join("");
+
+// ---------------------------------------------------------------- shared time scale
+const t0 = new Date(run.start).getTime();
+const t1 = Math.max(t0 + run.minutes * 60000, ...run.frequency.map(f => new Date(f[0]).getTime()));
+const W = 1000, L = 78, R = 16;
+const x = t => L + (t - t0) / (t1 - t0) * (W - L - R);
+function timeAxis(svg, y0, y1) {
+  const step = (t1 - t0) > 90 * 60000 ? 30 * 60000 : (t1 - t0) > 40 * 60000 ? 10 * 60000 : 5 * 60000;
+  for (let t = Math.ceil(t0 / step) * step; t <= t1; t += step) {
+    el("line", {x1: x(t), x2: x(t), y1: y0, y2: y1, stroke: "var(--grid)"}, svg);
+    el("text", {x: x(t), y: y1 + 22, "text-anchor": "middle", "font-size": 15, fill: "var(--ink2)"}, svg)
+      .textContent = fmtTime(new Date(t));
+  }
+}
+
+// ---------------------------------------------------------------- frequency chart
+(function frequency() {
+  const H = 300, T = 12, B = 40;
+  const lo = Math.min(59.6, ...run.frequency.map(f => f[1])) - 0.02;
+  const hi = Math.max(60.25, ...run.frequency.map(f => f[2])) + 0.02;
+  const y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img",
+                         "aria-label": "System frequency per minute over the run"});
+  timeAxis(svg, T, H - B);
+  el("rect", {x: L, width: W - L - R, y: y(60.2), height: y(59.8) - y(60.2), fill: "var(--band)"}, svg);
+  for (const v of [59.2, 59.4, 59.6, 59.8, 60.0, 60.2].filter(v => v > lo && v < hi)) {
+    el("text", {x: L - 8, y: y(v) + 4, "text-anchor": "end", "font-size": 15, fill: "var(--ink2)"}, svg).textContent = v.toFixed(2);
+  }
+  el("line", {x1: L, x2: W - R, y1: y(59.75), y2: y(59.75), stroke: "var(--ink3)", "stroke-dasharray": "5 4"}, svg);
+  el("text", {x: W - R, y: y(59.75) + 18, "text-anchor": "end", "font-size": 15, fill: "var(--ink2)"}, svg).textContent = "59.75 Hz trip threshold";
+  const path = k => run.frequency.map((f, i) => `${i ? "L" : "M"}${x(new Date(f[0]).getTime()).toFixed(1)},${y(f[k]).toFixed(1)}`).join("");
+  el("path", {d: path(2), fill: "none", stroke: "var(--blue-soft)", "stroke-width": 2}, svg);
+  el("path", {d: path(1), fill: "none", stroke: "var(--blue)", "stroke-width": 2}, svg);
+  const cross = el("line", {y1: T, y2: H - B, stroke: "var(--ink3)", opacity: 0}, svg);
+  const dot = el("circle", {r: 4.5, fill: "var(--blue)", stroke: "#fff", "stroke-width": 2, opacity: 0}, svg);
+  const hit = el("rect", {x: L, y: T, width: W - L - R, height: H - T - B, fill: "transparent"}, svg);
+  hit.addEventListener("mousemove", ev => {
+    const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W;
+    let best = run.frequency[0], bd = Infinity;
+    for (const f of run.frequency) { const d = Math.abs(x(new Date(f[0]).getTime()) - px); if (d < bd) { bd = d; best = f; } }
+    const bx = x(new Date(best[0]).getTime());
+    cross.setAttribute("x1", bx); cross.setAttribute("x2", bx); cross.setAttribute("opacity", 1);
+    dot.setAttribute("cx", bx); dot.setAttribute("cy", y(best[1])); dot.setAttribute("opacity", 1);
+    const end = new Date(best[0]);
+    showTip(`<b>${fmtTime(new Date(end - 60000))}–${fmtTime(end)}</b><br>lowest ${best[1].toFixed(3)} Hz<br>highest ${best[2].toFixed(3)} Hz`, ev);
+  });
+  hit.addEventListener("mouseleave", () => { cross.setAttribute("opacity", 0); dot.setAttribute("opacity", 0); hideTip(); });
+  document.getElementById("freq").appendChild(svg);
+})();
+
+// ---------------------------------------------------------------- event timeline
+(function timeline() {
+  const scopes = ["SIN", ...run.substations.map(s => s.id)];
+  const kv = Object.fromEntries(run.substations.map(s => [s.id, s.kv]));
+  const RH = 28, T = 6, B = 40, H = T + scopes.length * RH + B;
+  const row = sc => T + scopes.indexOf(sc) * RH;
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Injected events and alerts by substation"});
+  timeAxis(svg, T, H - B);
+  scopes.forEach((sc, i) => {
+    if (i % 2) el("rect", {x: L, y: row(sc), width: W - L - R, height: RH, fill: "var(--surface)", opacity: 0.6}, svg);
+    el("text", {x: L - 8, y: row(sc) + RH / 2 + 4, "text-anchor": "end", "font-size": 15, fill: "var(--ink2)"}, svg)
+      .textContent = sc === "SIN" ? "Grid" : `${sc} ${kv[sc]}`;
+  });
+  for (const e of run.events) {
+    const a = new Date(e.start).getTime();
+    const b = e.type === "generation_trip" ? a + 300000 : new Date(e.end).getTime();
+    const style = e.status === "detected" ? {fill: "var(--blue-soft)"}
+      : e.status === "missed" ? {fill: "var(--orange-soft)", stroke: "var(--orange)", "stroke-width": 1.5}
+      : {fill: "#fff", stroke: "var(--ink3)", "stroke-width": 1.5, "stroke-dasharray": "4 3"};
+    const r = el("rect", Object.assign({x: x(a), y: row(e.scope) + 4, width: Math.max(3, x(Math.min(b, t1)) - x(a)),
+                                        height: RH - 8, rx: 3}, style), svg);
+    const ttd = e.time_to_detect_s != null ? `<br>first alert: minute closing ${Math.round(e.time_to_detect_s)} s after it started` : "";
+    r.addEventListener("mousemove", ev => showTip(`<b>${NAMES[e.type]}</b> · ${e.scope === "SIN" ? "whole grid" : e.scope}<br>` +
+      `${fmtTime(new Date(a))}–${fmtTime(new Date(b))}, ${magnitude(e)}<br>${e.status}${ttd}`, ev));
+    r.addEventListener("mouseleave", hideTip);
+  }
+  for (const al of run.alerts) {
+    const a = new Date(al.window_start).getTime(), b = new Date(al.window_end).getTime();
+    const r = el("rect", {x: x(a) + 1, y: row(al.scope) + 9, width: Math.max(2, x(b) - x(a) - 2), height: RH - 18,
+                          rx: 2, fill: "var(--blue)"}, svg);
+    r.addEventListener("mousemove", ev => showTip(`<b>Alert: ${NAMES[al.type]}</b> · ${al.scope}<br>` +
+      `minute ${fmtTime(new Date(a))}–${fmtTime(new Date(b))}<br>observed ${al.observed}, limit ${al.threshold}` +
+      (al.seconds != null ? `<br>${al.seconds} s out of limits` : ""), ev));
+    r.addEventListener("mouseleave", hideTip);
+  }
+  document.getElementById("timeline").appendChild(svg);
+})();
+
+// ---------------------------------------------------------------- tables
+document.getElementById("subs").innerHTML =
+  "<tr><th>Substation</th><th>Voltage level</th><th>Lowest voltage (pu)</th><th>Highest voltage (pu)</th><th>Highest loading</th></tr>" +
+  run.substations.map(s => `<tr><td>${s.id}</td><td>${s.kv} kV</td><td>${s.v_min.toFixed(3)}</td>` +
+    `<td>${s.v_max.toFixed(3)}</td><td>${s.loading_max.toFixed(1)} %</td></tr>`).join("");
+
+document.getElementById("evalnote").textContent =
+  `${evaln.hours} simulated hours per scenario, scored against the injected events with the same Spark code that runs on ` +
+  `the stream. Standard: clear violations. Hard: events just past the limits, short events and small trips.`;
+const types = ["undervoltage", "overvoltage", "overload", "breaker_open", "generation_trip", "all"];
+const sc = evaln.scenarios;
+document.getElementById("eval").innerHTML =
+  "<tr><th>Event</th><th>Standard: detected</th><th>Recall</th><th>Hard: detected</th><th>Recall</th><th>False alarms</th></tr>" +
+  types.map(k => {
+    const a = sc.standard.by_type[k], b = sc.hard.by_type[k];
+    return `<tr class="${k === "all" ? "total" : ""}"><td>${NAMES[k]}</td><td>${a.detected}/${a.events}</td><td>${pct(a.recall)}</td>` +
+           `<td>${b.detected}/${b.events}</td><td>${pct(b.recall)}</td><td>${a.false_alarms + b.false_alarms}</td></tr>`;
+  }).join("");
+
+document.getElementById("latency").innerHTML =
+  "<tr><th>Delay</th><th>Median</th><th>What sets it</th></tr>" +
+  `<tr><td>Event start → its minute closes (standard)</td><td>${Math.round(std.time_to_detect_s_median)} s</td>` +
+  `<td style="text-align:left; white-space:normal">1-minute windows: an alert exists only once its minute closes</td></tr>` +
+  lat.map(r => `<tr><td>Minute closes → alert in Kafka, micro-batch ${r.label.replace("trigger ", "every ")}</td>` +
+    `<td>${Math.round(r.delay_s_median)} s</td><td style="text-align:left; white-space:normal">30 s watermark plus micro-batches (live run)</td></tr>`).join("");
+</script>
+</body>
+</html>

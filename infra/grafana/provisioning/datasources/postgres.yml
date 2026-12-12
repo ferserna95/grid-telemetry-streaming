@@ -1,0 +1,15 @@
+apiVersion: 1
+datasources:
+  - name: Grid serving layer
+    uid: grid-postgres
+    type: grafana-postgresql-datasource
+    url: postgres:5432
+    user: grafana
+    secureJsonData:
+      password: grafana
+    jsonData:
+      database: grid
+      sslmode: disable
+      postgresVersion: 1600
+      timescaledb: false
+    isDefault: true

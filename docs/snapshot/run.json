@@ -1,0 +1,1334 @@
+{
+ "generated": "2026-12-12T12:10:06-05:00",
+ "run_id": "6464a6ab32b0",
+ "start": "2026-12-12T12:07:00-05:00",
+ "minutes": 60.0,
+ "readings": 36000,
+ "frequency": [
+  [
+   "2026-12-12T12:08:00-05:00",
+   59.984,
+   60.0148
+  ],
+  [
+   "2026-12-12T12:09:00-05:00",
+   59.9784,
+   60.0248
+  ],
+  [
+   "2026-12-12T12:10:00-05:00",
+   59.9814,
+   60.0171
+  ],
+  [
+   "2026-12-12T12:11:00-05:00",
+   59.9788,
+   60.0178
+  ],
+  [
+   "2026-12-12T12:12:00-05:00",
+   59.9727,
+   60.019
+  ],
+  [
+   "2026-12-12T12:13:00-05:00",
+   59.9821,
+   60.0124
+  ],
+  [
+   "2026-12-12T12:14:00-05:00",
+   59.9783,
+   60.0144
+  ],
+  [
+   "2026-12-12T12:15:00-05:00",
+   59.986,
+   60.0309
+  ],
+  [
+   "2026-12-12T12:16:00-05:00",
+   59.9702,
+   60.0102
+  ],
+  [
+   "2026-12-12T12:17:00-05:00",
+   59.9671,
+   60.025
+  ],
+  [
+   "2026-12-12T12:18:00-05:00",
+   59.982,
+   60.0147
+  ],
+  [
+   "2026-12-12T12:19:00-05:00",
+   59.3815,
+   60.0267
+  ],
+  [
+   "2026-12-12T12:20:00-05:00",
+   59.7896,
+   59.8967
+  ],
+  [
+   "2026-12-12T12:21:00-05:00",
+   59.8847,
+   59.9426
+  ],
+  [
+   "2026-12-12T12:22:00-05:00",
+   59.9283,
+   59.9871
+  ],
+  [
+   "2026-12-12T12:23:00-05:00",
+   59.9629,
+   60.0009
+  ],
+  [
+   "2026-12-12T12:24:00-05:00",
+   59.6251,
+   60.0074
+  ],
+  [
+   "2026-12-12T12:25:00-05:00",
+   59.8287,
+   59.8933
+  ],
+  [
+   "2026-12-12T12:26:00-05:00",
+   59.8873,
+   59.967
+  ],
+  [
+   "2026-12-12T12:27:00-05:00",
+   59.9394,
+   59.9847
+  ],
+  [
+   "2026-12-12T12:28:00-05:00",
+   59.9552,
+   60.0051
+  ],
+  [
+   "2026-12-12T12:29:00-05:00",
+   59.9771,
+   60.006
+  ],
+  [
+   "2026-12-12T12:30:00-05:00",
+   59.9822,
+   60.0227
+  ],
+  [
+   "2026-12-12T12:31:00-05:00",
+   59.9795,
+   60.027
+  ],
+  [
+   "2026-12-12T12:32:00-05:00",
+   59.9745,
+   60.0185
+  ],
+  [
+   "2026-12-12T12:33:00-05:00",
+   59.952,
+   60.0108
+  ],
+  [
+   "2026-12-12T12:34:00-05:00",
+   60.0009,
+   60.1429
+  ],
+  [
+   "2026-12-12T12:35:00-05:00",
+   60.0184,
+   60.0604
+  ],
+  [
+   "2026-12-12T12:36:00-05:00",
+   60.0126,
+   60.0389
+  ],
+  [
+   "2026-12-12T12:37:00-05:00",
+   59.9924,
+   60.0262
+  ],
+  [
+   "2026-12-12T12:38:00-05:00",
+   59.9721,
+   60.0182
+  ],
+  [
+   "2026-12-12T12:39:00-05:00",
+   59.9752,
+   60.0071
+  ],
+  [
+   "2026-12-12T12:40:00-05:00",
+   59.9812,
+   60.0179
+  ],
+  [
+   "2026-12-12T12:41:00-05:00",
+   59.9942,
+   60.0277
+  ],
+  [
+   "2026-12-12T12:42:00-05:00",
+   59.9944,
+   60.0317
+  ],
+  [
+   "2026-12-12T12:43:00-05:00",
+   59.8517,
+   60.0112
+  ],
+  [
+   "2026-12-12T12:44:00-05:00",
+   59.9185,
+   59.9648
+  ],
+  [
+   "2026-12-12T12:45:00-05:00",
+   59.9456,
+   59.9852
+  ],
+  [
+   "2026-12-12T12:46:00-05:00",
+   59.9542,
+   60.0167
+  ],
+  [
+   "2026-12-12T12:47:00-05:00",
+   59.9863,
+   60.0206
+  ],
+  [
+   "2026-12-12T12:48:00-05:00",
+   59.9725,
+   60.0271
+  ],
+  [
+   "2026-12-12T12:49:00-05:00",
+   59.9789,
+   60.0182
+  ],
+  [
+   "2026-12-12T12:50:00-05:00",
+   59.6609,
+   60.0317
+  ],
+  [
+   "2026-12-12T12:51:00-05:00",
+   59.8364,
+   59.9256
+  ],
+  [
+   "2026-12-12T12:52:00-05:00",
+   59.9064,
+   59.9554
+  ],
+  [
+   "2026-12-12T12:53:00-05:00",
+   59.931,
+   60.0575
+  ],
+  [
+   "2026-12-12T12:54:00-05:00",
+   59.9968,
+   60.0498
+  ],
+  [
+   "2026-12-12T12:55:00-05:00",
+   59.9764,
+   60.0274
+  ],
+  [
+   "2026-12-12T12:56:00-05:00",
+   59.8825,
+   60.0239
+  ],
+  [
+   "2026-12-12T12:57:00-05:00",
+   59.9468,
+   60.0094
+  ],
+  [
+   "2026-12-12T12:58:00-05:00",
+   59.9631,
+   60.0199
+  ],
+  [
+   "2026-12-12T12:59:00-05:00",
+   59.9874,
+   60.025
+  ],
+  [
+   "2026-12-12T13:00:00-05:00",
+   59.9731,
+   60.023
+  ],
+  [
+   "2026-12-12T13:01:00-05:00",
+   59.9796,
+   60.0145
+  ],
+  [
+   "2026-12-12T13:02:00-05:00",
+   59.9794,
+   60.0177
+  ],
+  [
+   "2026-12-12T13:03:00-05:00",
+   59.9773,
+   60.0221
+  ],
+  [
+   "2026-12-12T13:04:00-05:00",
+   59.9744,
+   60.0267
+  ],
+  [
+   "2026-12-12T13:05:00-05:00",
+   59.9869,
+   60.0258
+  ],
+  [
+   "2026-12-12T13:06:00-05:00",
+   59.9838,
+   60.024
+  ]
+ ],
+ "substations": [
+  {
+   "id": "S01",
+   "kv": 500,
+   "v_min": 0.9764,
+   "v_max": 1.0052,
+   "loading_max": 77.0
+  },
+  {
+   "id": "S02",
+   "kv": 500,
+   "v_min": 0.9844,
+   "v_max": 1.0172,
+   "loading_max": 73.6
+  },
+  {
+   "id": "S03",
+   "kv": 230,
+   "v_min": 0.9921,
+   "v_max": 1.0257,
+   "loading_max": 80.7
+  },
+  {
+   "id": "S04",
+   "kv": 230,
+   "v_min": 0.987,
+   "v_max": 1.0154,
+   "loading_max": 76.0
+  },
+  {
+   "id": "S05",
+   "kv": 230,
+   "v_min": 0.9812,
+   "v_max": 1.0233,
+   "loading_max": 109.9
+  },
+  {
+   "id": "S06",
+   "kv": 230,
+   "v_min": 0.9787,
+   "v_max": 1.0093,
+   "loading_max": 70.7
+  },
+  {
+   "id": "S07",
+   "kv": 115,
+   "v_min": 0.9753,
+   "v_max": 1.1411,
+   "loading_max": 118.1
+  },
+  {
+   "id": "S08",
+   "kv": 115,
+   "v_min": 0.965,
+   "v_max": 1.1198,
+   "loading_max": 124.9
+  },
+  {
+   "id": "S09",
+   "kv": 115,
+   "v_min": 0.9925,
+   "v_max": 1.0226,
+   "loading_max": 80.2
+  },
+  {
+   "id": "S10",
+   "kv": 115,
+   "v_min": 0.9662,
+   "v_max": 1.0106,
+   "loading_max": 105.4
+  }
+ ],
+ "events": [
+  {
+   "type": "overload",
+   "scope": "S05",
+   "start": "2026-12-12T12:09:20-05:00",
+   "end": "2026-12-12T12:38:19-05:00",
+   "magnitude": {
+    "loading_pct": 109.9
+   },
+   "status": "detected",
+   "time_to_detect_s": 100.0
+  },
+  {
+   "type": "overvoltage",
+   "scope": "S08",
+   "start": "2026-12-12T12:15:42-05:00",
+   "end": "2026-12-12T12:20:26-05:00",
+   "magnitude": {
+    "v_pu": 1.118
+   },
+   "status": "detected",
+   "time_to_detect_s": 78.0
+  },
+  {
+   "type": "generation_trip",
+   "scope": "SIN",
+   "start": "2026-12-12T12:18:11-05:00",
+   "end": "2026-12-12T12:23:11-05:00",
+   "magnitude": {
+    "mw": 483.8
+   },
+   "status": "detected",
+   "time_to_detect_s": 49.0
+  },
+  {
+   "type": "overvoltage",
+   "scope": "S07",
+   "start": "2026-12-12T12:22:24-05:00",
+   "end": "2026-12-12T12:24:55-05:00",
+   "magnitude": {
+    "v_pu": 1.137
+   },
+   "status": "detected",
+   "time_to_detect_s": 96.0
+  },
+  {
+   "type": "generation_trip",
+   "scope": "SIN",
+   "start": "2026-12-12T12:23:50-05:00",
+   "end": "2026-12-12T12:28:50-05:00",
+   "magnitude": {
+    "mw": 279.3
+   },
+   "status": "detected",
+   "time_to_detect_s": 10.0
+  },
+  {
+   "type": "breaker_open",
+   "scope": "S08",
+   "start": "2026-12-12T12:33:09-05:00",
+   "end": "2026-12-12T12:42:41-05:00",
+   "magnitude": {},
+   "status": "detected",
+   "time_to_detect_s": 51.0
+  },
+  {
+   "type": "overload",
+   "scope": "S10",
+   "start": "2026-12-12T12:34:58-05:00",
+   "end": "2026-12-12T12:45:21-05:00",
+   "magnitude": {
+    "loading_pct": 105.4
+   },
+   "status": "detected",
+   "time_to_detect_s": 62.0
+  },
+  {
+   "type": "overload",
+   "scope": "S07",
+   "start": "2026-12-12T12:47:45-05:00",
+   "end": "2026-12-12T13:09:13-05:00",
+   "magnitude": {
+    "loading_pct": 118.1
+   },
+   "status": "detected",
+   "time_to_detect_s": 75.0
+  },
+  {
+   "type": "generation_trip",
+   "scope": "SIN",
+   "start": "2026-12-12T12:49:43-05:00",
+   "end": "2026-12-12T12:54:43-05:00",
+   "magnitude": {
+    "mw": 277.2
+   },
+   "status": "detected",
+   "time_to_detect_s": 17.0
+  },
+  {
+   "type": "overload",
+   "scope": "S08",
+   "start": "2026-12-12T12:51:03-05:00",
+   "end": "2026-12-12T13:04:31-05:00",
+   "magnitude": {
+    "loading_pct": 124.9
+   },
+   "status": "detected",
+   "time_to_detect_s": 57.0
+  },
+  {
+   "type": "breaker_open",
+   "scope": "S10",
+   "start": "2026-12-12T12:52:14-05:00",
+   "end": "2026-12-12T12:55:24-05:00",
+   "magnitude": {},
+   "status": "detected",
+   "time_to_detect_s": 46.0
+  }
+ ],
+ "alerts": [
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:10:00-05:00",
+   "window_end": "2026-12-12T12:11:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:11:00-05:00",
+   "window_end": "2026-12-12T12:12:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:12:00-05:00",
+   "window_end": "2026-12-12T12:13:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:13:00-05:00",
+   "window_end": "2026-12-12T12:14:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:14:00-05:00",
+   "window_end": "2026-12-12T12:15:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:15:00-05:00",
+   "window_end": "2026-12-12T12:16:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overvoltage",
+   "scope": "S08",
+   "window_start": "2026-12-12T12:16:00-05:00",
+   "window_end": "2026-12-12T12:17:00-05:00",
+   "observed": 1.1198,
+   "threshold": 1.1,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:16:00-05:00",
+   "window_end": "2026-12-12T12:17:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overvoltage",
+   "scope": "S08",
+   "window_start": "2026-12-12T12:17:00-05:00",
+   "window_end": "2026-12-12T12:18:00-05:00",
+   "observed": 1.1185,
+   "threshold": 1.1,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:17:00-05:00",
+   "window_end": "2026-12-12T12:18:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overvoltage",
+   "scope": "S08",
+   "window_start": "2026-12-12T12:18:00-05:00",
+   "window_end": "2026-12-12T12:19:00-05:00",
+   "observed": 1.1189,
+   "threshold": 1.1,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:18:00-05:00",
+   "window_end": "2026-12-12T12:19:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "generation_trip",
+   "scope": "SIN",
+   "window_start": "2026-12-12T12:18:00-05:00",
+   "window_end": "2026-12-12T12:19:00-05:00",
+   "observed": 59.3815,
+   "threshold": 59.75,
+   "seconds": null
+  },
+  {
+   "type": "overvoltage",
+   "scope": "S08",
+   "window_start": "2026-12-12T12:19:00-05:00",
+   "window_end": "2026-12-12T12:20:00-05:00",
+   "observed": 1.1189,
+   "threshold": 1.1,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:19:00-05:00",
+   "window_end": "2026-12-12T12:20:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:20:00-05:00",
+   "window_end": "2026-12-12T12:21:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:21:00-05:00",
+   "window_end": "2026-12-12T12:22:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:22:00-05:00",
+   "window_end": "2026-12-12T12:23:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overvoltage",
+   "scope": "S07",
+   "window_start": "2026-12-12T12:23:00-05:00",
+   "window_end": "2026-12-12T12:24:00-05:00",
+   "observed": 1.1411,
+   "threshold": 1.1,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:23:00-05:00",
+   "window_end": "2026-12-12T12:24:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "generation_trip",
+   "scope": "SIN",
+   "window_start": "2026-12-12T12:23:00-05:00",
+   "window_end": "2026-12-12T12:24:00-05:00",
+   "observed": 59.6251,
+   "threshold": 59.75,
+   "seconds": null
+  },
+  {
+   "type": "overvoltage",
+   "scope": "S07",
+   "window_start": "2026-12-12T12:24:00-05:00",
+   "window_end": "2026-12-12T12:25:00-05:00",
+   "observed": 1.1395,
+   "threshold": 1.1,
+   "seconds": 48
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:24:00-05:00",
+   "window_end": "2026-12-12T12:25:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:25:00-05:00",
+   "window_end": "2026-12-12T12:26:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:26:00-05:00",
+   "window_end": "2026-12-12T12:27:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:27:00-05:00",
+   "window_end": "2026-12-12T12:28:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:28:00-05:00",
+   "window_end": "2026-12-12T12:29:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:29:00-05:00",
+   "window_end": "2026-12-12T12:30:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:30:00-05:00",
+   "window_end": "2026-12-12T12:31:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:31:00-05:00",
+   "window_end": "2026-12-12T12:32:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:32:00-05:00",
+   "window_end": "2026-12-12T12:33:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:33:00-05:00",
+   "window_end": "2026-12-12T12:34:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "breaker_open",
+   "scope": "S08",
+   "window_start": "2026-12-12T12:33:00-05:00",
+   "window_end": "2026-12-12T12:34:00-05:00",
+   "observed": 17.8525,
+   "threshold": 0.0,
+   "seconds": 51
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:34:00-05:00",
+   "window_end": "2026-12-12T12:35:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "breaker_open",
+   "scope": "S08",
+   "window_start": "2026-12-12T12:34:00-05:00",
+   "window_end": "2026-12-12T12:35:00-05:00",
+   "observed": 0.0,
+   "threshold": 0.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:35:00-05:00",
+   "window_end": "2026-12-12T12:36:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S10",
+   "window_start": "2026-12-12T12:35:00-05:00",
+   "window_end": "2026-12-12T12:36:00-05:00",
+   "observed": 105.4,
+   "threshold": 100.0,
+   "seconds": 53
+  },
+  {
+   "type": "breaker_open",
+   "scope": "S08",
+   "window_start": "2026-12-12T12:35:00-05:00",
+   "window_end": "2026-12-12T12:36:00-05:00",
+   "observed": 0.0,
+   "threshold": 0.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S10",
+   "window_start": "2026-12-12T12:36:00-05:00",
+   "window_end": "2026-12-12T12:37:00-05:00",
+   "observed": 105.4,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:36:00-05:00",
+   "window_end": "2026-12-12T12:37:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "breaker_open",
+   "scope": "S08",
+   "window_start": "2026-12-12T12:36:00-05:00",
+   "window_end": "2026-12-12T12:37:00-05:00",
+   "observed": 0.0,
+   "threshold": 0.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S05",
+   "window_start": "2026-12-12T12:37:00-05:00",
+   "window_end": "2026-12-12T12:38:00-05:00",
+   "observed": 109.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S10",
+   "window_start": "2026-12-12T12:37:00-05:00",
+   "window_end": "2026-12-12T12:38:00-05:00",
+   "observed": 105.4,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "breaker_open",
+   "scope": "S08",
+   "window_start": "2026-12-12T12:37:00-05:00",
+   "window_end": "2026-12-12T12:38:00-05:00",
+   "observed": 0.0,
+   "threshold": 0.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S10",
+   "window_start": "2026-12-12T12:38:00-05:00",
+   "window_end": "2026-12-12T12:39:00-05:00",
+   "observed": 105.4,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "breaker_open",
+   "scope": "S08",
+   "window_start": "2026-12-12T12:38:00-05:00",
+   "window_end": "2026-12-12T12:39:00-05:00",
+   "observed": 0.0,
+   "threshold": 0.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S10",
+   "window_start": "2026-12-12T12:39:00-05:00",
+   "window_end": "2026-12-12T12:40:00-05:00",
+   "observed": 105.4,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "breaker_open",
+   "scope": "S08",
+   "window_start": "2026-12-12T12:39:00-05:00",
+   "window_end": "2026-12-12T12:40:00-05:00",
+   "observed": 0.0,
+   "threshold": 0.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S10",
+   "window_start": "2026-12-12T12:40:00-05:00",
+   "window_end": "2026-12-12T12:41:00-05:00",
+   "observed": 105.4,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "breaker_open",
+   "scope": "S08",
+   "window_start": "2026-12-12T12:40:00-05:00",
+   "window_end": "2026-12-12T12:41:00-05:00",
+   "observed": 0.0,
+   "threshold": 0.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S10",
+   "window_start": "2026-12-12T12:41:00-05:00",
+   "window_end": "2026-12-12T12:42:00-05:00",
+   "observed": 105.4,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "breaker_open",
+   "scope": "S08",
+   "window_start": "2026-12-12T12:41:00-05:00",
+   "window_end": "2026-12-12T12:42:00-05:00",
+   "observed": 0.0,
+   "threshold": 0.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S10",
+   "window_start": "2026-12-12T12:42:00-05:00",
+   "window_end": "2026-12-12T12:43:00-05:00",
+   "observed": 105.4,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "breaker_open",
+   "scope": "S08",
+   "window_start": "2026-12-12T12:42:00-05:00",
+   "window_end": "2026-12-12T12:43:00-05:00",
+   "observed": 38.2699,
+   "threshold": 0.0,
+   "seconds": 41
+  },
+  {
+   "type": "overload",
+   "scope": "S10",
+   "window_start": "2026-12-12T12:43:00-05:00",
+   "window_end": "2026-12-12T12:44:00-05:00",
+   "observed": 105.4,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S10",
+   "window_start": "2026-12-12T12:44:00-05:00",
+   "window_end": "2026-12-12T12:45:00-05:00",
+   "observed": 105.4,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S07",
+   "window_start": "2026-12-12T12:48:00-05:00",
+   "window_end": "2026-12-12T12:49:00-05:00",
+   "observed": 118.1,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S07",
+   "window_start": "2026-12-12T12:49:00-05:00",
+   "window_end": "2026-12-12T12:50:00-05:00",
+   "observed": 118.1,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "generation_trip",
+   "scope": "SIN",
+   "window_start": "2026-12-12T12:49:00-05:00",
+   "window_end": "2026-12-12T12:50:00-05:00",
+   "observed": 59.6609,
+   "threshold": 59.75,
+   "seconds": null
+  },
+  {
+   "type": "overload",
+   "scope": "S07",
+   "window_start": "2026-12-12T12:50:00-05:00",
+   "window_end": "2026-12-12T12:51:00-05:00",
+   "observed": 118.1,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S08",
+   "window_start": "2026-12-12T12:51:00-05:00",
+   "window_end": "2026-12-12T12:52:00-05:00",
+   "observed": 124.9,
+   "threshold": 100.0,
+   "seconds": 51
+  },
+  {
+   "type": "overload",
+   "scope": "S07",
+   "window_start": "2026-12-12T12:51:00-05:00",
+   "window_end": "2026-12-12T12:52:00-05:00",
+   "observed": 118.1,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S07",
+   "window_start": "2026-12-12T12:52:00-05:00",
+   "window_end": "2026-12-12T12:53:00-05:00",
+   "observed": 118.1,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S08",
+   "window_start": "2026-12-12T12:52:00-05:00",
+   "window_end": "2026-12-12T12:53:00-05:00",
+   "observed": 124.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "breaker_open",
+   "scope": "S10",
+   "window_start": "2026-12-12T12:52:00-05:00",
+   "window_end": "2026-12-12T12:53:00-05:00",
+   "observed": 19.0673,
+   "threshold": 0.0,
+   "seconds": 46
+  },
+  {
+   "type": "overload",
+   "scope": "S08",
+   "window_start": "2026-12-12T12:53:00-05:00",
+   "window_end": "2026-12-12T12:54:00-05:00",
+   "observed": 124.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S07",
+   "window_start": "2026-12-12T12:53:00-05:00",
+   "window_end": "2026-12-12T12:54:00-05:00",
+   "observed": 118.1,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "breaker_open",
+   "scope": "S10",
+   "window_start": "2026-12-12T12:53:00-05:00",
+   "window_end": "2026-12-12T12:54:00-05:00",
+   "observed": 0.0,
+   "threshold": 0.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S07",
+   "window_start": "2026-12-12T12:54:00-05:00",
+   "window_end": "2026-12-12T12:55:00-05:00",
+   "observed": 118.1,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S08",
+   "window_start": "2026-12-12T12:54:00-05:00",
+   "window_end": "2026-12-12T12:55:00-05:00",
+   "observed": 124.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "breaker_open",
+   "scope": "S10",
+   "window_start": "2026-12-12T12:54:00-05:00",
+   "window_end": "2026-12-12T12:55:00-05:00",
+   "observed": 0.0,
+   "threshold": 0.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S08",
+   "window_start": "2026-12-12T12:55:00-05:00",
+   "window_end": "2026-12-12T12:56:00-05:00",
+   "observed": 124.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S07",
+   "window_start": "2026-12-12T12:55:00-05:00",
+   "window_end": "2026-12-12T12:56:00-05:00",
+   "observed": 118.1,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "breaker_open",
+   "scope": "S10",
+   "window_start": "2026-12-12T12:55:00-05:00",
+   "window_end": "2026-12-12T12:56:00-05:00",
+   "observed": 47.9294,
+   "threshold": 0.0,
+   "seconds": 24
+  },
+  {
+   "type": "overload",
+   "scope": "S08",
+   "window_start": "2026-12-12T12:56:00-05:00",
+   "window_end": "2026-12-12T12:57:00-05:00",
+   "observed": 124.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S07",
+   "window_start": "2026-12-12T12:56:00-05:00",
+   "window_end": "2026-12-12T12:57:00-05:00",
+   "observed": 118.1,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S08",
+   "window_start": "2026-12-12T12:57:00-05:00",
+   "window_end": "2026-12-12T12:58:00-05:00",
+   "observed": 124.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S07",
+   "window_start": "2026-12-12T12:57:00-05:00",
+   "window_end": "2026-12-12T12:58:00-05:00",
+   "observed": 118.1,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S08",
+   "window_start": "2026-12-12T12:58:00-05:00",
+   "window_end": "2026-12-12T12:59:00-05:00",
+   "observed": 124.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S07",
+   "window_start": "2026-12-12T12:58:00-05:00",
+   "window_end": "2026-12-12T12:59:00-05:00",
+   "observed": 118.1,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S08",
+   "window_start": "2026-12-12T12:59:00-05:00",
+   "window_end": "2026-12-12T13:00:00-05:00",
+   "observed": 124.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S07",
+   "window_start": "2026-12-12T12:59:00-05:00",
+   "window_end": "2026-12-12T13:00:00-05:00",
+   "observed": 118.1,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S08",
+   "window_start": "2026-12-12T13:00:00-05:00",
+   "window_end": "2026-12-12T13:01:00-05:00",
+   "observed": 124.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S07",
+   "window_start": "2026-12-12T13:00:00-05:00",
+   "window_end": "2026-12-12T13:01:00-05:00",
+   "observed": 118.1,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S07",
+   "window_start": "2026-12-12T13:01:00-05:00",
+   "window_end": "2026-12-12T13:02:00-05:00",
+   "observed": 118.1,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S08",
+   "window_start": "2026-12-12T13:01:00-05:00",
+   "window_end": "2026-12-12T13:02:00-05:00",
+   "observed": 124.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S08",
+   "window_start": "2026-12-12T13:02:00-05:00",
+   "window_end": "2026-12-12T13:03:00-05:00",
+   "observed": 124.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S07",
+   "window_start": "2026-12-12T13:02:00-05:00",
+   "window_end": "2026-12-12T13:03:00-05:00",
+   "observed": 118.1,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S07",
+   "window_start": "2026-12-12T13:03:00-05:00",
+   "window_end": "2026-12-12T13:04:00-05:00",
+   "observed": 118.1,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S08",
+   "window_start": "2026-12-12T13:03:00-05:00",
+   "window_end": "2026-12-12T13:04:00-05:00",
+   "observed": 124.9,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S07",
+   "window_start": "2026-12-12T13:04:00-05:00",
+   "window_end": "2026-12-12T13:05:00-05:00",
+   "observed": 118.1,
+   "threshold": 100.0,
+   "seconds": 60
+  },
+  {
+   "type": "overload",
+   "scope": "S07",
+   "window_start": "2026-12-12T13:05:00-05:00",
+   "window_end": "2026-12-12T13:06:00-05:00",
+   "observed": 118.1,
+   "threshold": 100.0,
+   "seconds": 60
+  }
+ ],
+ "summary": {
+  "events": 11,
+  "detected": 11,
+  "missed": 0,
+  "open": 0,
+  "alerts": 92,
+  "false_alarms": 0
+ },
+ "pipeline_seconds": 167.9
+}

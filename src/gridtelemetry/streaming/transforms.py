@@ -31,6 +31,17 @@ TELEMETRY_SCHEMA = T.StructType([
     T.StructField("run_id", T.StringType()),
 ])
 
+LABEL_SCHEMA = T.StructType([
+    T.StructField("event_id", T.StringType()),
+    T.StructField("event_type", T.StringType()),
+    T.StructField("start", T.StringType()),
+    T.StructField("end", T.StringType()),
+    T.StructField("substation", T.StringType()),
+    T.StructField("magnitude", T.MapType(T.StringType(), T.DoubleType())),
+    T.StructField("scope", T.StringType()),
+    T.StructField("run_id", T.StringType()),
+])
+
 WATERMARK = "30 seconds"   # readings may arrive up to 30 s late (event time) and still count
 SUSTAINED_S = 45           # a voltage or loading violation must last >= 45 s of a minute
 BREAKER_S = 10             # breaker open for >= 10 s of a minute
@@ -55,6 +66,17 @@ def parse(kafka_df: DataFrame) -> DataFrame:
                & F.col("r.run_id").isNotNull())
         .select("r.*", "kafka_partition", "kafka_offset", "kafka_ts")
         .withColumn("event_time", F.expr("timestamp_millis(epoch_ms)"))
+    )
+
+
+def parse_labels(kafka_df: DataFrame) -> DataFrame:
+    """ground-truth Kafka rows -> one row per injected event."""
+    return (
+        kafka_df.select(F.from_json(F.col("value").cast("string"), LABEL_SCHEMA).alias("e"))
+        .where(F.col("e.event_id").isNotNull() & F.col("e.run_id").isNotNull())
+        .select("e.run_id", "e.event_id", "e.event_type", "e.scope",
+                F.to_timestamp("e.start").alias("start_ts"), F.to_timestamp("e.end").alias("end_ts"),
+                "e.magnitude")
     )
 
 

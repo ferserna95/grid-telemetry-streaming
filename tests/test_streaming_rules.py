@@ -123,3 +123,17 @@ def test_alert_kafka_record(result, spark):
     rec = to_kafka(df).first()
     body = json.loads(rec.value)
     assert rec.key == body["scope"] and body["window_start"].endswith("-05:00")
+
+
+def test_labels_parse_ground_truth_records(spark):
+    from pyspark.sql import types as T
+
+    from gridtelemetry.streaming.transforms import parse_labels
+
+    recs = [e.to_record() | {"run_id": "run1"} for e in EVENTS]
+    rows = [(json.dumps(r).encode(),) for r in recs] + [(b"not json",)]
+    df = spark.createDataFrame(rows, T.StructType([T.StructField("value", T.BinaryType())]))
+    out = {r.event_id: r for r in parse_labels(df).collect()}
+    assert set(out) == {e.event_id for e in EVENTS}           # the malformed message is dropped
+    assert out["G"].scope == "SIN" and out["G"].magnitude == {"mw": 300.0}
+    assert out["U"].start_ts == at(3, 20).replace(tzinfo=None) and out["U"].scope == "S03"

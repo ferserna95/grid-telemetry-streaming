@@ -15,7 +15,7 @@ dependencies = ["numpy>=1.24", "pandas>=2.0", "jsonschema>=4.18"]
 [project.optional-dependencies]
 kafka = ["confluent-kafka>=2.4"]
 plot = ["matplotlib"]
-spark = ["pyspark==3.5.3"]
+spark = ["pyspark==3.5.3", "psycopg[binary]>=3.1"]
 dev = ["pytest>=7", "confluent-kafka>=2.4"]
 
 [tool.setuptools.packages.find]

@@ -9,7 +9,7 @@ ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 \
     PYTHONUNBUFFERED=1
 
 RUN pip install --no-cache-dir "pyspark==3.5.3" "numpy>=1.24" "pandas>=2.0" "jsonschema>=4.18" \
-        "confluent-kafka>=2.4" "pytest>=7"
+        "confluent-kafka>=2.4" "pytest>=7" "psycopg[binary]>=3.1"
 
 # fetch the connector jars once, into the image's Ivy cache
 RUN python -c "from pyspark.sql import SparkSession; \

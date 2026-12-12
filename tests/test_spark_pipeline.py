@@ -22,6 +22,7 @@ from gridtelemetry import Settings  # noqa: E402
 from gridtelemetry import events as ev  # noqa: E402
 from gridtelemetry.grid import COLOMBIA_TZ  # noqa: E402
 from gridtelemetry.producer import publish  # noqa: E402
+from gridtelemetry.streaming.snapshot import end_offsets  # noqa: E402
 
 MINUTES = 20
 
@@ -49,16 +50,6 @@ def consume(topic, run_id, timeout_s=20):
     finally:
         c.close()
     return out
-
-
-def end_offsets(topic):
-    """Current end of every partition, as Spark's startingOffsets JSON."""
-    s = Settings.from_env()
-    c = ck.Consumer({"bootstrap.servers": s.bootstrap_servers, "group.id": f"offsets-{uuid.uuid4()}"})
-    parts = c.list_topics(topic, timeout=10).topics[topic].partitions
-    ends = {str(p): c.get_watermark_offsets(ck.TopicPartition(topic, p), timeout=10)[1] for p in parts}
-    c.close()
-    return json.dumps({topic: ends})
 
 
 def overlaps(alert, event):

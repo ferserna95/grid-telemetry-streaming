@@ -68,8 +68,29 @@ services:
     environment:
       KAFKA_BOOTSTRAP_SERVERS: kafka:19092
       SPARK_DRIVER_MEMORY: 768m
+      POSTGRES_DSN: postgresql://grid:grid@postgres:5432/grid
     command: ["python", "-m", "gridtelemetry.streaming.job", "--interval", "${SPARK_TRIGGER:-10 seconds}"]
     mem_limit: 1400m
+
+  postgres:
+    # Serving layer for Grafana (local only, local credentials). Iceberg keeps the full history.
+    image: postgres:16-alpine
+    container_name: gt-postgres
+    environment:
+      POSTGRES_USER: grid
+      POSTGRES_PASSWORD: grid
+      POSTGRES_DB: grid
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U grid -d grid"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    mem_limit: 256m
 
   grafana:
     image: grafana/grafana-oss:11.3.0
@@ -79,11 +100,15 @@ services:
     environment:
       GF_AUTH_ANONYMOUS_ENABLED: "true"
       GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_USERS_DEFAULT_THEME: light
       GF_ANALYTICS_REPORTING_ENABLED: "false"
       GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
     volumes:
       - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
       - grafana-data:/var/lib/grafana
+    depends_on:
+      postgres:
+        condition: service_healthy
     mem_limit: 256m
 
   tests:
@@ -105,3 +130,4 @@ services:
 
 volumes:
   grafana-data:
+  postgres-data:

@@ -9,6 +9,10 @@ Three streaming queries, each with its own checkpoint (so a restart resumes wher
 * ``minute``  1-minute aggregates      -> lake.grid.telemetry_1min  (MERGE on the key, idempotent)
               and the alerts they fire -> lake.grid.alerts + Kafka topic ``alerts``
 * ``quarter`` 15-minute aggregates     -> lake.grid.telemetry_15min (Iceberg streaming sink)
+* ``labels``  injected-event labels    -> lake.grid.ground_truth (MERGE)
+
+With ``POSTGRES_DSN`` set, 1-minute aggregates, alerts and labels are also upserted into Postgres,
+the serving layer Grafana reads.
 
 Windows are on event time with a 30 s watermark: a 1-minute window is final, and its alerts go out,
 once readings 30 s past its end have arrived.
@@ -22,8 +26,9 @@ from pathlib import Path
 
 from pyspark.sql import DataFrame, SparkSession
 
+from gridtelemetry import serving
 from gridtelemetry.config import Settings
-from gridtelemetry.streaming.transforms import detect, parse, to_kafka, window_aggregates
+from gridtelemetry.streaming.transforms import detect, parse, parse_labels, to_kafka, window_aggregates
 
 SPARK_VERSION = "3.5.3"
 PACKAGES = ",".join([
@@ -55,8 +60,24 @@ DDL = {
     """,
 }
 DDL["telemetry_1min"] = DDL["telemetry_15min"]
+DDL["ground_truth"] = """
+    run_id STRING, event_id STRING, event_type STRING, scope STRING, start_ts TIMESTAMP, end_ts TIMESTAMP,
+    magnitude MAP<STRING, DOUBLE>
+"""
 PARTITION = {"telemetry_raw": "days(event_time)", "telemetry_1min": "days(window_start)",
-             "telemetry_15min": "days(window_start)", "alerts": "days(window_start)"}
+             "telemetry_15min": "days(window_start)", "alerts": "days(window_start)",
+             "ground_truth": "days(start_ts)"}
+ISO = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX"
+
+
+def _serve(df: DataFrame, table: str, columns: list[str], time_columns: list[str]) -> None:
+    """Copy a (small) micro-batch result to the Postgres serving layer, if one is configured."""
+    if not serving.dsn():
+        return
+    from pyspark.sql import functions as F
+
+    out = df.select(*[F.date_format(c, ISO).alias(c) if c in time_columns else F.col(c) for c in columns])
+    serving.upsert(table, columns, (r.asDict(recursive=True) for r in out.collect()))
 
 
 def build_spark(warehouse: str, master: str | None = None) -> SparkSession:
@@ -101,9 +122,11 @@ def minute_sink(settings: Settings):
                 return
             _merge(batch.select(*batch.sparkSession.table(f"{NS}.telemetry_1min").columns),
                    "telemetry_1min", ["run_id", "substation", "window_start"])
+            _serve(batch, "telemetry_1min", serving.MINUTE_COLUMNS, ["window_start", "window_end"])
             alerts = detect(batch).persist()
             if not alerts.isEmpty():
                 _merge(alerts, "alerts", ["alert_id"])
+                _serve(alerts, "alerts", serving.ALERT_COLUMNS, ["window_start", "window_end", "detected_at"])
                 (to_kafka(alerts).write.format("kafka")
                  .option("kafka.bootstrap.servers", settings.bootstrap_servers)
                  .option("kafka.enable.idempotence", "true")
@@ -112,6 +135,14 @@ def minute_sink(settings: Settings):
         finally:
             batch.unpersist()
     return write
+
+
+def labels_sink(batch: DataFrame, batch_id: int) -> None:
+    if batch.isEmpty():
+        return
+    _merge(batch.select(*batch.sparkSession.table(f"{NS}.ground_truth").columns), "ground_truth",
+           ["run_id", "event_id"])
+    _serve(batch, "ground_truth", serving.LABEL_COLUMNS, ["start_ts", "end_ts"])
 
 
 def start(spark: SparkSession, checkpoints: str, settings: Settings | None = None,
@@ -149,7 +180,15 @@ def start(spark: SparkSession, checkpoints: str, settings: Settings | None = Non
                       .writeStream.queryName("quarter")
                       .format("iceberg").outputMode("append")
                       .option("checkpointLocation", f"{checkpoints}/quarter")).toTable(f"{NS}.telemetry_15min")
-    return [raw, minute, quarter]
+    # the injected-event labels, so dashboards and the lake can put detections next to what happened
+    labels_stream = parse_labels(spark.readStream.format("kafka")
+                                 .option("kafka.bootstrap.servers", settings.bootstrap_servers)
+                                 .option("subscribe", settings.topics.ground_truth)
+                                 .option("startingOffsets", "earliest")
+                                 .option("failOnDataLoss", "false").load())
+    labels = trigger(labels_stream.writeStream.queryName("labels").foreachBatch(labels_sink)
+                     .option("checkpointLocation", f"{checkpoints}/labels")).start()
+    return [raw, minute, quarter, labels]
 
 
 def main() -> None:
@@ -164,7 +203,7 @@ def main() -> None:
     queries = start(spark, a.checkpoints, available_now=a.available_now, interval=a.interval)
     for q in queries:
         q.awaitTermination()
-    for name in ("telemetry_raw", "telemetry_1min", "telemetry_15min", "alerts"):
+    for name in ("telemetry_raw", "telemetry_1min", "telemetry_15min", "alerts", "ground_truth"):
         print(name, spark.table(f"{NS}.{name}").count())
 
 

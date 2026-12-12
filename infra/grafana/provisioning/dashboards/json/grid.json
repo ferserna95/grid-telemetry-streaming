@@ -1,0 +1,661 @@
+{
+  "uid": "grid-telemetry",
+  "title": "Grid telemetry: Colombian substations (simulated)",
+  "editable": false,
+  "tags": [
+    "grid",
+    "kafka",
+    "spark",
+    "creg"
+  ],
+  "timezone": "America/Bogota",
+  "refresh": "10s",
+  "time": {
+    "from": "now-20m",
+    "to": "now+2m"
+  },
+  "schemaVersion": 39,
+  "graphTooltip": 1,
+  "templating": {
+    "list": [
+      {
+        "name": "run_id",
+        "label": "Run",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "grid-postgres"
+        },
+        "refresh": 2,
+        "query": "SELECT run_id FROM telemetry_1min GROUP BY run_id ORDER BY max(window_end) DESC",
+        "definition": "SELECT run_id FROM telemetry_1min GROUP BY run_id ORDER BY max(window_end) DESC",
+        "includeAll": false,
+        "multi": false,
+        "sort": 0
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Events",
+      "description": "Events the simulator injected (ground-truth topic) in the time range.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "grid-postgres"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "grid-postgres"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT count(*) FROM ground_truth g WHERE g.run_id = '$run_id' AND $__timeFilter(g.start_ts)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Detected",
+      "description": "Injected events with at least one matching alert (same type, same scope, overlapping minute).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "grid-postgres"
+      },
+      "gridPos": {
+        "x": 4,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "grid-postgres"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT count(*) FROM ground_truth g WHERE g.run_id = '$run_id' AND $__timeFilter(g.start_ts)\n             AND EXISTS (SELECT 1 FROM alerts a WHERE a.alert_type = g.event_type AND a.scope = g.scope AND a.run_id = g.run_id\n           AND a.window_start < CASE WHEN g.event_type = 'generation_trip'\n                                     THEN g.start_ts + interval '5 minutes' ELSE g.end_ts END\n           AND g.start_ts < a.window_end)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#257de0"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Alerts",
+      "description": "Alerts the stream processor raised (one per rule, scope and minute).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "grid-postgres"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "grid-postgres"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT count(*) FROM alerts WHERE run_id = '$run_id' AND $__timeFilter(window_end)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "False alarms",
+      "description": "Alerts that match no injected event. Labels of an event arrive when it starts, so this stays exact.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "grid-postgres"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "grid-postgres"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT count(*) FROM alerts a WHERE a.run_id = '$run_id' AND $__timeFilter(a.window_end)\n             AND NOT EXISTS (SELECT 1 FROM ground_truth g WHERE a.alert_type = g.event_type AND a.scope = g.scope AND a.run_id = g.run_id\n           AND a.window_start < CASE WHEN g.event_type = 'generation_trip'\n                                     THEN g.start_ts + interval '5 minutes' ELSE g.end_ts END\n           AND g.start_ts < a.window_end)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#f47230"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Delay, median",
+      "description": "From the end of a 1-minute window to the alert (watermark 30 s plus micro-batches).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "grid-postgres"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "grid-postgres"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY extract(epoch FROM detected_at - window_end))\n             FROM alerts WHERE run_id = '$run_id' AND $__timeFilter(window_end)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "unit": "s",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Substations",
+      "description": "Substations with a closed minute in the last two minutes of data.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "grid-postgres"
+      },
+      "gridPos": {
+        "x": 20,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "grid-postgres"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT count(DISTINCT substation) FROM telemetry_1min\n             WHERE run_id = '$run_id' AND window_end > (SELECT max(window_end) FROM telemetry_1min WHERE run_id = '$run_id') - interval '2 minutes'"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "System frequency, lowest and highest each minute (Hz)",
+      "description": "CREG Resolution 025/1995: 59.80-60.20 Hz in normal operation. Trip alerts fire below 59.75 Hz.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "grid-postgres"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "grid-postgres"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "time_series",
+          "rawSql": "SELECT window_end AS time, min(freq_hz_min) AS \"lowest\", max(freq_hz_max) AS \"highest\"\n                   FROM telemetry_1min WHERE run_id = '$run_id' AND $__timeFilter(window_end) GROUP BY 1 ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "spanNulls": false,
+            "thresholdsStyle": {
+              "mode": "dashed"
+            }
+          },
+          "color": {
+            "mode": "palette-classic"
+          },
+          "unit": "hertz",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": null
+              },
+              {
+                "color": "#8e8e8e",
+                "value": 59.75
+              },
+              {
+                "color": "#8e8e8e",
+                "value": 59.8
+              },
+              {
+                "color": "#8e8e8e",
+                "value": 60.2
+              }
+            ]
+          },
+          "min": 59.3,
+          "max": 60.3
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Voltage by substation, per unit (minute average)",
+      "description": "CREG limits: 0.90-1.10 pu at 115/230 kV, 0.90-1.05 pu at 500 kV.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "grid-postgres"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "grid-postgres"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "time_series",
+          "rawSql": "SELECT window_end AS time, substation || ' ' || nominal_kv::int || ' kV' AS metric, v_pu_avg AS value\n                   FROM telemetry_1min WHERE run_id = '$run_id' AND $__timeFilter(window_end) ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "spanNulls": false,
+            "thresholdsStyle": {
+              "mode": "dashed"
+            }
+          },
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": null
+              },
+              {
+                "color": "#8e8e8e",
+                "value": 0.9
+              },
+              {
+                "color": "#8e8e8e",
+                "value": 1.05
+              },
+              {
+                "color": "#8e8e8e",
+                "value": 1.1
+              }
+            ]
+          },
+          "min": 0.84,
+          "max": 1.16
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Transformer loading by substation (% of rating, minute maximum)",
+      "description": "CREG: no transformer overloads (loading above 100 %).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "grid-postgres"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 12,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "grid-postgres"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "time_series",
+          "rawSql": "SELECT window_end AS time, substation AS metric, loading_pct_max AS value\n                   FROM telemetry_1min WHERE run_id = '$run_id' AND $__timeFilter(window_end) ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "spanNulls": false,
+            "thresholdsStyle": {
+              "mode": "dashed"
+            }
+          },
+          "color": {
+            "mode": "palette-classic"
+          },
+          "unit": "percent",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": null
+              },
+              {
+                "color": "#8e8e8e",
+                "value": 100
+              }
+            ]
+          },
+          "min": 0,
+          "max": 130
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "Injected events and whether they were detected",
+      "description": "Ground truth from the simulator next to the stream processor's alerts.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "grid-postgres"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 12,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "grid-postgres"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT to_char(g.start_ts AT TIME ZONE 'America/Bogota', 'HH24:MI:SS') AS \"start\", g.event_type AS \"event\", g.scope AS \"where\",\n                     round(extract(epoch FROM g.end_ts - g.start_ts)) AS \"duration s\",\n                     g.magnitude::text AS \"magnitude\",\n                     CASE WHEN EXISTS (SELECT 1 FROM alerts a WHERE a.alert_type = g.event_type AND a.scope = g.scope AND a.run_id = g.run_id\n           AND a.window_start < CASE WHEN g.event_type = 'generation_trip'\n                                     THEN g.start_ts + interval '5 minutes' ELSE g.end_ts END\n           AND g.start_ts < a.window_end) THEN 'detected' ELSE 'not yet / missed' END AS \"status\",\n                     (SELECT round(extract(epoch FROM min(a.detected_at) - g.start_ts)) FROM alerts a WHERE a.alert_type = g.event_type AND a.scope = g.scope AND a.run_id = g.run_id\n           AND a.window_start < CASE WHEN g.event_type = 'generation_trip'\n                                     THEN g.start_ts + interval '5 minutes' ELSE g.end_ts END\n           AND g.start_ts < a.window_end) AS \"first alert after, s\"\n              FROM ground_truth g WHERE g.run_id = '$run_id' AND $__timeFilter(g.start_ts)\n              ORDER BY g.start_ts DESC"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    },
+    {
+      "id": 11,
+      "type": "table",
+      "title": "Latest alerts",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "grid-postgres"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 21,
+        "w": 12,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "grid-postgres"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT to_char(window_start AT TIME ZONE 'America/Bogota', 'HH24:MI') AS \"minute\", alert_type AS \"alert\", scope AS \"where\", round(observed::numeric, 3) AS \"observed\",\n                     threshold AS \"limit\", seconds AS \"seconds out\", rule\n              FROM alerts WHERE run_id = '$run_id' AND $__timeFilter(window_end) ORDER BY window_start DESC, alert_type LIMIT 200"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    }
+  ]
+}
