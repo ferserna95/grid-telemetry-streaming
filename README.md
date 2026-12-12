@@ -88,7 +88,7 @@ python -m gridtelemetry.consumer --db data/telemetry.sqlite
 Windows are on **event time** with a 30 s watermark. The Iceberg tables live in a local folder (`data/warehouse`, Hadoop catalog); on AWS the same tables go to S3.
 
 ```bash
-docker compose --profile spark up -d spark                       # runs continuously, a micro-batch every 30 s
+docker compose --profile spark up -d spark                       # runs continuously, a micro-batch every 10 s
 docker compose --profile spark run --rm spark pytest -m spark    # rule tests + end-to-end pipeline
 ```
 
@@ -104,6 +104,44 @@ docker compose --profile spark run --rm spark pytest -m spark    # rule tests + 
 **Tested:** on batch DataFrames, each injected event is detected inside its own window and a quiet hour raises nothing. End to end against Kafka: 20 simulated minutes (12,000 readings) arrive in the raw table, all 190 closed minute windows are written, every closed event is detected with no false alarm, the alerts table matches the `alerts` topic, and a restart from the checkpoints writes nothing twice.
 
 **What the tests caught.** With a per-batch cap (`maxOffsetsPerTrigger`), Spark splits each batch between partitions by backlog, not by event time. While catching up, one partition ran minutes ahead, pushed the watermark forward, and the other partitions' windows were dropped as late (50 of 190 written). The job now reads the backlog without a cap unless asked, and the end-to-end test reads only its own run.
+
+## Detection quality
+
+Scored against the ground-truth labels over 24 simulated hours per scenario ([full results](docs/evaluation/evaluation.md), [`metrics.json`](docs/evaluation/metrics.json)), with the same Spark code that runs on the stream:
+
+* **standard**: clear violations, the events the simulator publishes by default;
+* **hard**: events just past the CREG limits, short events and small trips, built to find where the rules fail.
+
+| Event | Standard: detected | Hard: detected (recall) | False alarms, both |
+|---|---:|---:|---:|
+| `undervoltage` | 34/34 | 28/36 (78 %) | 0 |
+| `overvoltage` | 39/39 | 27/40 (68 %) | 0 |
+| `overload` | 56/56 | 44/52 (85 %) | 0 |
+| `breaker_open` | 35/35 | 18/22 (82 %) | 0 |
+| `generation_trip` | 57/57 | 26/35 (74 %) | 0 |
+| **all** | **221/221** | **143/185 (77 %)** | **0** |
+
+Precision is 100 % in both scenarios (2,084 alerts, none outside an event). The misses in the hard scenario are the limits of the rules, not noise:
+
+![Where detection breaks](docs/figures/detection_limits.png)
+
+* **Short events.** Voltage and loading rules need 45 s out of limits inside one minute, so events shorter than about 90 s are often missed (an 80 s event split across two minutes may not reach 45 s in either). Breaker openings under about 15 s are missed the same way.
+* **Small trips.** Losing less than about 150 MW keeps frequency inside the CREG band (above 59.80 Hz): a frequency threshold cannot see it. From about 200 MW every trip is caught.
+* **Readings right at the limit.** An overvoltage of 1.101 pu against a 1.10 pu limit dips below the limit part of the time because of measurement noise.
+
+**How fast.** Two delays add up:
+
+| Delay | Median | What sets it |
+|---|---:|---|
+| Time to detect, in event time (standard) | 63 s | 1-minute windows: an alert exists only when its minute closes |
+| Pipeline delay, live: minute closes → alert in Kafka | 66 s | 30 s watermark + one micro-batch to advance it + one to emit the window |
+
+The pipeline delay was measured on a live run (simulator at real time, streaming job in Docker): 102 s with a micro-batch every 30 s, 66 s every 10 s, which is now the default ([`measure_latency.py`](scripts/measure_latency.py), [`latency.json`](docs/evaluation/latency.json)). Shorter triggers commit to Iceberg more often, so the tables collect more small files; compaction is part of the AWS phase.
+
+```bash
+docker compose --profile spark run --rm spark python -m gridtelemetry.streaming.evaluate --hours 24
+python scripts/plot_evaluation.py
+```
 
 ## Data and standards
 

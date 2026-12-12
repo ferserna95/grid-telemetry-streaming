@@ -68,7 +68,7 @@ services:
     environment:
       KAFKA_BOOTSTRAP_SERVERS: kafka:19092
       SPARK_DRIVER_MEMORY: 768m
-    command: ["python", "-m", "gridtelemetry.streaming.job", "--interval", "30 seconds"]
+    command: ["python", "-m", "gridtelemetry.streaming.job", "--interval", "${SPARK_TRIGGER:-10 seconds}"]
     mem_limit: 1400m
 
   grafana:

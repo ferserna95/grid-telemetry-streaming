@@ -1,0 +1,18 @@
+[
+  {
+    "label": "trigger 30 s",
+    "measured": "2026-12-11T19:13:08-05:00",
+    "alerts": 10,
+    "delay_s_min": 101.7,
+    "delay_s_median": 101.8,
+    "delay_s_max": 114.3
+  },
+  {
+    "label": "trigger 10 s",
+    "measured": "2026-12-11T19:23:03-05:00",
+    "alerts": 13,
+    "delay_s_min": 58.9,
+    "delay_s_median": 65.9,
+    "delay_s_max": 67.3
+  }
+]

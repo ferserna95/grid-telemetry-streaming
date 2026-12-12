@@ -1,0 +1,3799 @@
+{
+  "generated": "2026-12-11T19:06:53-05:00",
+  "hours": 24.0,
+  "events_per_hour": 8,
+  "scenarios": {
+    "standard": {
+      "readings": 864000,
+      "alerts": 1716,
+      "seconds": 104.1,
+      "by_type": {
+        "all": {
+          "events": 221,
+          "detected": 221,
+          "recall": 1.0,
+          "alerts": 1716,
+          "false_alarms": 0,
+          "precision": 1.0,
+          "time_to_detect_s_median": 63.0,
+          "time_to_detect_s_p95": 107.0,
+          "time_to_detect_s_max": 112.0
+        },
+        "breaker_open": {
+          "events": 35,
+          "detected": 35,
+          "recall": 1.0,
+          "alerts": 177,
+          "false_alarms": 0,
+          "precision": 1.0,
+          "time_to_detect_s_median": 45.0,
+          "time_to_detect_s_p95": 68.0,
+          "time_to_detect_s_max": 69.0
+        },
+        "generation_trip": {
+          "events": 57,
+          "detected": 57,
+          "recall": 1.0,
+          "alerts": 76,
+          "false_alarms": 0,
+          "precision": 1.0,
+          "time_to_detect_s_median": 36.0,
+          "time_to_detect_s_p95": 59.0,
+          "time_to_detect_s_max": 60.0
+        },
+        "overload": {
+          "events": 56,
+          "detected": 56,
+          "recall": 1.0,
+          "alerts": 1067,
+          "false_alarms": 0,
+          "precision": 1.0,
+          "time_to_detect_s_median": 81.0,
+          "time_to_detect_s_p95": 110.0,
+          "time_to_detect_s_max": 112.0
+        },
+        "overvoltage": {
+          "events": 39,
+          "detected": 39,
+          "recall": 1.0,
+          "alerts": 197,
+          "false_alarms": 0,
+          "precision": 1.0,
+          "time_to_detect_s_median": 82.0,
+          "time_to_detect_s_p95": 111.0,
+          "time_to_detect_s_max": 112.0
+        },
+        "undervoltage": {
+          "events": 34,
+          "detected": 34,
+          "recall": 1.0,
+          "alerts": 199,
+          "false_alarms": 0,
+          "precision": 1.0,
+          "time_to_detect_s_median": 85.0,
+          "time_to_detect_s_p95": 106.0,
+          "time_to_detect_s_max": 107.0
+        }
+      },
+      "events": [
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 312.7
+          },
+          "detected": true,
+          "nadir_hz": 59.529
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S06",
+          "duration_s": 162.0,
+          "magnitude": {
+            "v_pu": 1.116
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S02",
+          "duration_s": 357.0,
+          "magnitude": {
+            "v_pu": 1.074
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S07",
+          "duration_s": 276.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 463.0
+          },
+          "detected": true,
+          "nadir_hz": 59.228
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S08",
+          "duration_s": 201.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S08",
+          "duration_s": 205.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S09",
+          "duration_s": 85.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S08",
+          "duration_s": 678.0,
+          "magnitude": {
+            "loading_pct": 116.4
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 476.6
+          },
+          "detected": true,
+          "nadir_hz": 59.269
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S08",
+          "duration_s": 329.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S09",
+          "duration_s": 1582.0,
+          "magnitude": {
+            "loading_pct": 118.3
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S04",
+          "duration_s": 287.0,
+          "magnitude": {
+            "v_pu": 1.121
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 516.2
+          },
+          "detected": true,
+          "nadir_hz": 59.182
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S05",
+          "duration_s": 368.0,
+          "magnitude": {
+            "v_pu": 1.126
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S10",
+          "duration_s": 317.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S04",
+          "duration_s": 1113.0,
+          "magnitude": {
+            "loading_pct": 117.5
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S03",
+          "duration_s": 726.0,
+          "magnitude": {
+            "loading_pct": 119.8
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 520.2
+          },
+          "detected": true,
+          "nadir_hz": 59.13
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S09",
+          "duration_s": 441.0,
+          "magnitude": {
+            "v_pu": 1.14
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S09",
+          "duration_s": 1541.0,
+          "magnitude": {
+            "loading_pct": 123.4
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 435.1
+          },
+          "detected": true,
+          "nadir_hz": 59.287
+        },
+        {
+          "event_type": "overload",
+          "scope": "S06",
+          "duration_s": 914.0,
+          "magnitude": {
+            "loading_pct": 124.9
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 473.1
+          },
+          "detected": true,
+          "nadir_hz": 59.217
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S02",
+          "duration_s": 288.0,
+          "magnitude": {
+            "v_pu": 1.078
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S04",
+          "duration_s": 1066.0,
+          "magnitude": {
+            "loading_pct": 118.8
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S10",
+          "duration_s": 525.0,
+          "magnitude": {
+            "v_pu": 0.859
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 346.6
+          },
+          "detected": true,
+          "nadir_hz": 59.462
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 565.2
+          },
+          "detected": true,
+          "nadir_hz": 59.083
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S08",
+          "duration_s": 529.0,
+          "magnitude": {
+            "v_pu": 0.866
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 377.1
+          },
+          "detected": true,
+          "nadir_hz": 59.388
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S06",
+          "duration_s": 535.0,
+          "magnitude": {
+            "v_pu": 1.139
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S05",
+          "duration_s": 1680.0,
+          "magnitude": {
+            "loading_pct": 114.6
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S07",
+          "duration_s": 387.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 293.8
+          },
+          "detected": true,
+          "nadir_hz": 59.478
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S10",
+          "duration_s": 82.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S10",
+          "duration_s": 497.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S07",
+          "duration_s": 330.0,
+          "magnitude": {
+            "v_pu": 0.885
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S01",
+          "duration_s": 1670.0,
+          "magnitude": {
+            "loading_pct": 110.0
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 519.2
+          },
+          "detected": true,
+          "nadir_hz": 59.109
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 568.1
+          },
+          "detected": true,
+          "nadir_hz": 59.108
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S06",
+          "duration_s": 358.0,
+          "magnitude": {
+            "v_pu": 1.116
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S03",
+          "duration_s": 793.0,
+          "magnitude": {
+            "loading_pct": 114.3
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S09",
+          "duration_s": 392.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S05",
+          "duration_s": 1250.0,
+          "magnitude": {
+            "loading_pct": 107.3
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S10",
+          "duration_s": 167.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S10",
+          "duration_s": 437.0,
+          "magnitude": {
+            "v_pu": 0.878
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S04",
+          "duration_s": 193.0,
+          "magnitude": {
+            "v_pu": 1.133
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S09",
+          "duration_s": 531.0,
+          "magnitude": {
+            "v_pu": 0.877
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 543.9
+          },
+          "detected": true,
+          "nadir_hz": 59.196
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S08",
+          "duration_s": 318.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S04",
+          "duration_s": 425.0,
+          "magnitude": {
+            "v_pu": 0.879
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S10",
+          "duration_s": 701.0,
+          "magnitude": {
+            "loading_pct": 107.0
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S08",
+          "duration_s": 294.0,
+          "magnitude": {
+            "v_pu": 0.874
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 384.6
+          },
+          "detected": true,
+          "nadir_hz": 59.404
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S08",
+          "duration_s": 541.0,
+          "magnitude": {
+            "v_pu": 0.855
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S07",
+          "duration_s": 125.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 330.2
+          },
+          "detected": true,
+          "nadir_hz": 59.486
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S10",
+          "duration_s": 500.0,
+          "magnitude": {
+            "v_pu": 0.867
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S01",
+          "duration_s": 350.0,
+          "magnitude": {
+            "v_pu": 1.073
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S08",
+          "duration_s": 393.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 372.5
+          },
+          "detected": true,
+          "nadir_hz": 59.428
+        },
+        {
+          "event_type": "overload",
+          "scope": "S04",
+          "duration_s": 1046.0,
+          "magnitude": {
+            "loading_pct": 120.1
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 484.3
+          },
+          "detected": true,
+          "nadir_hz": 59.287
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S10",
+          "duration_s": 72.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S07",
+          "duration_s": 170.0,
+          "magnitude": {
+            "v_pu": 0.872
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S07",
+          "duration_s": 256.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S10",
+          "duration_s": 1524.0,
+          "magnitude": {
+            "loading_pct": 107.1
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S08",
+          "duration_s": 413.0,
+          "magnitude": {
+            "v_pu": 1.14
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S09",
+          "duration_s": 940.0,
+          "magnitude": {
+            "loading_pct": 112.2
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 383.3
+          },
+          "detected": true,
+          "nadir_hz": 59.439
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S05",
+          "duration_s": 474.0,
+          "magnitude": {
+            "v_pu": 0.852
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S10",
+          "duration_s": 81.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 468.7
+          },
+          "detected": true,
+          "nadir_hz": 59.344
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S07",
+          "duration_s": 71.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 264.2
+          },
+          "detected": true,
+          "nadir_hz": 59.608
+        },
+        {
+          "event_type": "overload",
+          "scope": "S09",
+          "duration_s": 1493.0,
+          "magnitude": {
+            "loading_pct": 121.9
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 340.2
+          },
+          "detected": true,
+          "nadir_hz": 59.515
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S07",
+          "duration_s": 522.0,
+          "magnitude": {
+            "v_pu": 0.879
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S09",
+          "duration_s": 1637.0,
+          "magnitude": {
+            "loading_pct": 112.8
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 575.3
+          },
+          "detected": true,
+          "nadir_hz": 59.184
+        },
+        {
+          "event_type": "overload",
+          "scope": "S03",
+          "duration_s": 847.0,
+          "magnitude": {
+            "loading_pct": 120.3
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S10",
+          "duration_s": 462.0,
+          "magnitude": {
+            "v_pu": 0.866
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S10",
+          "duration_s": 907.0,
+          "magnitude": {
+            "loading_pct": 119.6
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 327.9
+          },
+          "detected": true,
+          "nadir_hz": 59.558
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 263.3
+          },
+          "detected": true,
+          "nadir_hz": 59.651
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S08",
+          "duration_s": 151.0,
+          "magnitude": {
+            "v_pu": 1.131
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S09",
+          "duration_s": 1086.0,
+          "magnitude": {
+            "loading_pct": 113.1
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S02",
+          "duration_s": 784.0,
+          "magnitude": {
+            "loading_pct": 113.8
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S05",
+          "duration_s": 433.0,
+          "magnitude": {
+            "v_pu": 0.862
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S06",
+          "duration_s": 1344.0,
+          "magnitude": {
+            "loading_pct": 123.5
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S01",
+          "duration_s": 688.0,
+          "magnitude": {
+            "loading_pct": 113.7
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S08",
+          "duration_s": 138.0,
+          "magnitude": {
+            "v_pu": 1.131
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S08",
+          "duration_s": 315.0,
+          "magnitude": {
+            "v_pu": 0.877
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S03",
+          "duration_s": 1346.0,
+          "magnitude": {
+            "loading_pct": 111.3
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S10",
+          "duration_s": 168.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 523.3
+          },
+          "detected": true,
+          "nadir_hz": 59.313
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 377.7
+          },
+          "detected": true,
+          "nadir_hz": 59.502
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S10",
+          "duration_s": 338.0,
+          "magnitude": {
+            "v_pu": 1.121
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S02",
+          "duration_s": 859.0,
+          "magnitude": {
+            "loading_pct": 107.5
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S07",
+          "duration_s": 262.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S07",
+          "duration_s": 213.0,
+          "magnitude": {
+            "v_pu": 0.854
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S08",
+          "duration_s": 1767.0,
+          "magnitude": {
+            "loading_pct": 117.2
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 562.1
+          },
+          "detected": true,
+          "nadir_hz": 59.254
+        },
+        {
+          "event_type": "overload",
+          "scope": "S01",
+          "duration_s": 1723.0,
+          "magnitude": {
+            "loading_pct": 123.4
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 479.1
+          },
+          "detected": true,
+          "nadir_hz": 59.372
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S10",
+          "duration_s": 498.0,
+          "magnitude": {
+            "v_pu": 1.127
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S04",
+          "duration_s": 453.0,
+          "magnitude": {
+            "v_pu": 0.856
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S05",
+          "duration_s": 1339.0,
+          "magnitude": {
+            "loading_pct": 105.7
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S08",
+          "duration_s": 130.0,
+          "magnitude": {
+            "v_pu": 0.882
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 343.5
+          },
+          "detected": true,
+          "nadir_hz": 59.554
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S06",
+          "duration_s": 558.0,
+          "magnitude": {
+            "v_pu": 1.122
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S09",
+          "duration_s": 1172.0,
+          "magnitude": {
+            "loading_pct": 106.2
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S10",
+          "duration_s": 525.0,
+          "magnitude": {
+            "v_pu": 1.123
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S03",
+          "duration_s": 259.0,
+          "magnitude": {
+            "v_pu": 1.136
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 423.4
+          },
+          "detected": true,
+          "nadir_hz": 59.453
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S10",
+          "duration_s": 228.0,
+          "magnitude": {
+            "v_pu": 1.127
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 281.9
+          },
+          "detected": true,
+          "nadir_hz": 59.641
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S04",
+          "duration_s": 483.0,
+          "magnitude": {
+            "v_pu": 1.129
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S05",
+          "duration_s": 193.0,
+          "magnitude": {
+            "v_pu": 1.123
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S09",
+          "duration_s": 75.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 507.0
+          },
+          "detected": true,
+          "nadir_hz": 59.329
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S02",
+          "duration_s": 289.0,
+          "magnitude": {
+            "v_pu": 1.066
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S08",
+          "duration_s": 1078.0,
+          "magnitude": {
+            "loading_pct": 114.2
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 440.9
+          },
+          "detected": true,
+          "nadir_hz": 59.425
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S10",
+          "duration_s": 430.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S04",
+          "duration_s": 1339.0,
+          "magnitude": {
+            "loading_pct": 123.3
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S08",
+          "duration_s": 158.0,
+          "magnitude": {
+            "v_pu": 0.875
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 445.5
+          },
+          "detected": true,
+          "nadir_hz": 59.424
+        },
+        {
+          "event_type": "overload",
+          "scope": "S09",
+          "duration_s": 630.0,
+          "magnitude": {
+            "loading_pct": 114.7
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S05",
+          "duration_s": 197.0,
+          "magnitude": {
+            "v_pu": 1.139
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S05",
+          "duration_s": 293.0,
+          "magnitude": {
+            "v_pu": 1.126
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S06",
+          "duration_s": 1127.0,
+          "magnitude": {
+            "loading_pct": 124.8
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 434.5
+          },
+          "detected": true,
+          "nadir_hz": 59.438
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S09",
+          "duration_s": 505.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S03",
+          "duration_s": 163.0,
+          "magnitude": {
+            "v_pu": 1.124
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S01",
+          "duration_s": 535.0,
+          "magnitude": {
+            "v_pu": 0.882
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S06",
+          "duration_s": 815.0,
+          "magnitude": {
+            "loading_pct": 107.4
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 585.6
+          },
+          "detected": true,
+          "nadir_hz": 59.266
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S08",
+          "duration_s": 238.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S08",
+          "duration_s": 345.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S03",
+          "duration_s": 1620.0,
+          "magnitude": {
+            "loading_pct": 108.2
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S09",
+          "duration_s": 915.0,
+          "magnitude": {
+            "loading_pct": 111.1
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S07",
+          "duration_s": 1641.0,
+          "magnitude": {
+            "loading_pct": 106.5
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S08",
+          "duration_s": 144.0,
+          "magnitude": {
+            "v_pu": 1.119
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S08",
+          "duration_s": 521.0,
+          "magnitude": {
+            "v_pu": 0.861
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S06",
+          "duration_s": 585.0,
+          "magnitude": {
+            "v_pu": 0.862
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S02",
+          "duration_s": 308.0,
+          "magnitude": {
+            "v_pu": 0.86
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S08",
+          "duration_s": 880.0,
+          "magnitude": {
+            "loading_pct": 109.7
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 287.9
+          },
+          "detected": true,
+          "nadir_hz": 59.634
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S03",
+          "duration_s": 422.0,
+          "magnitude": {
+            "v_pu": 0.885
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S05",
+          "duration_s": 1226.0,
+          "magnitude": {
+            "loading_pct": 105.7
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S02",
+          "duration_s": 158.0,
+          "magnitude": {
+            "v_pu": 1.066
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S07",
+          "duration_s": 500.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S03",
+          "duration_s": 1001.0,
+          "magnitude": {
+            "loading_pct": 123.7
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 271.5
+          },
+          "detected": true,
+          "nadir_hz": 59.652
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 385.2
+          },
+          "detected": true,
+          "nadir_hz": 59.521
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 351.3
+          },
+          "detected": true,
+          "nadir_hz": 59.553
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S09",
+          "duration_s": 119.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S01",
+          "duration_s": 440.0,
+          "magnitude": {
+            "v_pu": 1.089
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S05",
+          "duration_s": 1682.0,
+          "magnitude": {
+            "loading_pct": 115.3
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S10",
+          "duration_s": 409.0,
+          "magnitude": {
+            "v_pu": 1.139
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S09",
+          "duration_s": 589.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 303.1
+          },
+          "detected": true,
+          "nadir_hz": 59.632
+        },
+        {
+          "event_type": "overload",
+          "scope": "S03",
+          "duration_s": 1221.0,
+          "magnitude": {
+            "loading_pct": 116.0
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S01",
+          "duration_s": 1468.0,
+          "magnitude": {
+            "loading_pct": 115.0
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 459.0
+          },
+          "detected": true,
+          "nadir_hz": 59.417
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S09",
+          "duration_s": 516.0,
+          "magnitude": {
+            "v_pu": 1.139
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S06",
+          "duration_s": 213.0,
+          "magnitude": {
+            "v_pu": 0.859
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S10",
+          "duration_s": 148.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 330.2
+          },
+          "detected": true,
+          "nadir_hz": 59.605
+        },
+        {
+          "event_type": "overload",
+          "scope": "S02",
+          "duration_s": 608.0,
+          "magnitude": {
+            "loading_pct": 119.2
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 312.4
+          },
+          "detected": true,
+          "nadir_hz": 59.637
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S07",
+          "duration_s": 589.0,
+          "magnitude": {
+            "v_pu": 0.876
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S08",
+          "duration_s": 415.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S08",
+          "duration_s": 1343.0,
+          "magnitude": {
+            "loading_pct": 124.3
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S01",
+          "duration_s": 545.0,
+          "magnitude": {
+            "v_pu": 1.078
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S04",
+          "duration_s": 565.0,
+          "magnitude": {
+            "v_pu": 0.874
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S06",
+          "duration_s": 294.0,
+          "magnitude": {
+            "v_pu": 0.854
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 260.7
+          },
+          "detected": true,
+          "nadir_hz": 59.697
+        },
+        {
+          "event_type": "overload",
+          "scope": "S06",
+          "duration_s": 1390.0,
+          "magnitude": {
+            "loading_pct": 106.9
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 300.0
+          },
+          "detected": true,
+          "nadir_hz": 59.643
+        },
+        {
+          "event_type": "overload",
+          "scope": "S02",
+          "duration_s": 1165.0,
+          "magnitude": {
+            "loading_pct": 105.6
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S10",
+          "duration_s": 268.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 303.8
+          },
+          "detected": true,
+          "nadir_hz": 59.649
+        },
+        {
+          "event_type": "overload",
+          "scope": "S07",
+          "duration_s": 1149.0,
+          "magnitude": {
+            "loading_pct": 109.9
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S06",
+          "duration_s": 476.0,
+          "magnitude": {
+            "v_pu": 0.851
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 508.5
+          },
+          "detected": true,
+          "nadir_hz": 59.368
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S01",
+          "duration_s": 590.0,
+          "magnitude": {
+            "v_pu": 1.076
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S05",
+          "duration_s": 206.0,
+          "magnitude": {
+            "v_pu": 0.882
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S06",
+          "duration_s": 346.0,
+          "magnitude": {
+            "v_pu": 1.121
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 320.2
+          },
+          "detected": true,
+          "nadir_hz": 59.617
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S06",
+          "duration_s": 579.0,
+          "magnitude": {
+            "v_pu": 1.135
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S08",
+          "duration_s": 1247.0,
+          "magnitude": {
+            "loading_pct": 106.2
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 339.1
+          },
+          "detected": true,
+          "nadir_hz": 59.583
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S10",
+          "duration_s": 115.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S06",
+          "duration_s": 414.0,
+          "magnitude": {
+            "v_pu": 1.137
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S07",
+          "duration_s": 132.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S02",
+          "duration_s": 473.0,
+          "magnitude": {
+            "v_pu": 1.065
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 268.2
+          },
+          "detected": true,
+          "nadir_hz": 59.651
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 480.4
+          },
+          "detected": true,
+          "nadir_hz": 59.39
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S01",
+          "duration_s": 309.0,
+          "magnitude": {
+            "v_pu": 1.073
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S09",
+          "duration_s": 189.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 524.0
+          },
+          "detected": true,
+          "nadir_hz": 59.341
+        },
+        {
+          "event_type": "overload",
+          "scope": "S02",
+          "duration_s": 728.0,
+          "magnitude": {
+            "loading_pct": 115.5
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S07",
+          "duration_s": 430.0,
+          "magnitude": {
+            "v_pu": 1.123
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S10",
+          "duration_s": 1379.0,
+          "magnitude": {
+            "loading_pct": 110.9
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S02",
+          "duration_s": 177.0,
+          "magnitude": {
+            "v_pu": 0.876
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S09",
+          "duration_s": 1690.0,
+          "magnitude": {
+            "loading_pct": 119.0
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S04",
+          "duration_s": 462.0,
+          "magnitude": {
+            "v_pu": 0.857
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S08",
+          "duration_s": 475.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 294.9
+          },
+          "detected": true,
+          "nadir_hz": 59.604
+        },
+        {
+          "event_type": "overload",
+          "scope": "S04",
+          "duration_s": 808.0,
+          "magnitude": {
+            "loading_pct": 118.8
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S10",
+          "duration_s": 1030.0,
+          "magnitude": {
+            "loading_pct": 123.5
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S05",
+          "duration_s": 291.0,
+          "magnitude": {
+            "v_pu": 0.856
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 320.0
+          },
+          "detected": true,
+          "nadir_hz": 59.567
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S04",
+          "duration_s": 462.0,
+          "magnitude": {
+            "v_pu": 0.873
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S05",
+          "duration_s": 1462.0,
+          "magnitude": {
+            "loading_pct": 111.9
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S07",
+          "duration_s": 370.0,
+          "magnitude": {
+            "v_pu": 1.127
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S09",
+          "duration_s": 1597.0,
+          "magnitude": {
+            "loading_pct": 123.0
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 390.4
+          },
+          "detected": true,
+          "nadir_hz": 59.462
+        }
+      ]
+    },
+    "hard": {
+      "readings": 864000,
+      "alerts": 368,
+      "seconds": 121.1,
+      "by_type": {
+        "all": {
+          "events": 185,
+          "detected": 143,
+          "recall": 0.772972972972973,
+          "alerts": 368,
+          "false_alarms": 0,
+          "precision": 1.0,
+          "time_to_detect_s_median": 68.0,
+          "time_to_detect_s_p95": 110.0,
+          "time_to_detect_s_max": 114.0
+        },
+        "breaker_open": {
+          "events": 22,
+          "detected": 18,
+          "recall": 0.8181818181818182,
+          "alerts": 31,
+          "false_alarms": 0,
+          "precision": 1.0,
+          "time_to_detect_s_median": 54.0,
+          "time_to_detect_s_p95": 67.0,
+          "time_to_detect_s_max": 67.0
+        },
+        "generation_trip": {
+          "events": 35,
+          "detected": 26,
+          "recall": 0.7428571428571429,
+          "alerts": 28,
+          "false_alarms": 0,
+          "precision": 1.0,
+          "time_to_detect_s_median": 35.0,
+          "time_to_detect_s_p95": 58.0,
+          "time_to_detect_s_max": 60.0
+        },
+        "overload": {
+          "events": 52,
+          "detected": 44,
+          "recall": 0.8461538461538461,
+          "alerts": 211,
+          "false_alarms": 0,
+          "precision": 1.0,
+          "time_to_detect_s_median": 86.0,
+          "time_to_detect_s_p95": 109.0,
+          "time_to_detect_s_max": 114.0
+        },
+        "overvoltage": {
+          "events": 40,
+          "detected": 27,
+          "recall": 0.675,
+          "alerts": 53,
+          "false_alarms": 0,
+          "precision": 1.0,
+          "time_to_detect_s_median": 83.0,
+          "time_to_detect_s_p95": 110.0,
+          "time_to_detect_s_max": 110.0
+        },
+        "undervoltage": {
+          "events": 36,
+          "detected": 28,
+          "recall": 0.7777777777777778,
+          "alerts": 45,
+          "false_alarms": 0,
+          "precision": 1.0,
+          "time_to_detect_s_median": 96.0,
+          "time_to_detect_s_p95": 112.0,
+          "time_to_detect_s_max": 113.0
+        }
+      },
+      "events": [
+        {
+          "event_type": "overload",
+          "scope": "S01",
+          "duration_s": 177.0,
+          "magnitude": {
+            "loading_pct": 103.6
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S02",
+          "duration_s": 139.0,
+          "magnitude": {
+            "v_pu": 0.89
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S09",
+          "duration_s": 467.0,
+          "magnitude": {
+            "loading_pct": 101.4
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S08",
+          "duration_s": 169.0,
+          "magnitude": {
+            "loading_pct": 102.8
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S10",
+          "duration_s": 33.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 313.2
+          },
+          "detected": true,
+          "nadir_hz": 59.466
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S10",
+          "duration_s": 73.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S10",
+          "duration_s": 111.0,
+          "magnitude": {
+            "loading_pct": 104.9
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 150.9
+          },
+          "detected": true,
+          "nadir_hz": 59.747
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S08",
+          "duration_s": 25.0,
+          "magnitude": {
+            "v_pu": 0.896
+          },
+          "detected": false
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S01",
+          "duration_s": 221.0,
+          "magnitude": {
+            "v_pu": 0.893
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S02",
+          "duration_s": 20.0,
+          "magnitude": {
+            "loading_pct": 103.4
+          },
+          "detected": false
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 213.0
+          },
+          "detected": true,
+          "nadir_hz": 59.639
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S10",
+          "duration_s": 85.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S10",
+          "duration_s": 181.0,
+          "magnitude": {
+            "v_pu": 0.893
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 334.9
+          },
+          "detected": true,
+          "nadir_hz": 59.447
+        },
+        {
+          "event_type": "overload",
+          "scope": "S02",
+          "duration_s": 85.0,
+          "magnitude": {
+            "loading_pct": 104.6
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S06",
+          "duration_s": 142.0,
+          "magnitude": {
+            "v_pu": 1.112
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S10",
+          "duration_s": 372.0,
+          "magnitude": {
+            "loading_pct": 103.8
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S09",
+          "duration_s": 14.0,
+          "magnitude": {},
+          "detected": false
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S07",
+          "duration_s": 97.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S01",
+          "duration_s": 161.0,
+          "magnitude": {
+            "loading_pct": 104.2
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S08",
+          "duration_s": 190.0,
+          "magnitude": {
+            "v_pu": 1.105
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S07",
+          "duration_s": 120.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S07",
+          "duration_s": 100.0,
+          "magnitude": {
+            "v_pu": 0.893
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 322.6
+          },
+          "detected": true,
+          "nadir_hz": 59.495
+        },
+        {
+          "event_type": "overload",
+          "scope": "S06",
+          "duration_s": 119.0,
+          "magnitude": {
+            "loading_pct": 104.9
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S05",
+          "duration_s": 20.0,
+          "magnitude": {
+            "v_pu": 1.108
+          },
+          "detected": false
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S04",
+          "duration_s": 204.0,
+          "magnitude": {
+            "v_pu": 1.113
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S04",
+          "duration_s": 401.0,
+          "magnitude": {
+            "loading_pct": 104.1
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S10",
+          "duration_s": 60.0,
+          "magnitude": {
+            "v_pu": 0.887
+          },
+          "detected": false
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S02",
+          "duration_s": 62.0,
+          "magnitude": {
+            "v_pu": 1.062
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S10",
+          "duration_s": 507.0,
+          "magnitude": {
+            "loading_pct": 101.1
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S08",
+          "duration_s": 455.0,
+          "magnitude": {
+            "loading_pct": 103.8
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 122.3
+          },
+          "detected": false,
+          "nadir_hz": 59.817
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S05",
+          "duration_s": 145.0,
+          "magnitude": {
+            "v_pu": 0.897
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S07",
+          "duration_s": 71.0,
+          "magnitude": {
+            "v_pu": 1.114
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S09",
+          "duration_s": 571.0,
+          "magnitude": {
+            "loading_pct": 104.7
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 155.2
+          },
+          "detected": false,
+          "nadir_hz": 59.776
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S07",
+          "duration_s": 210.0,
+          "magnitude": {
+            "v_pu": 1.111
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S06",
+          "duration_s": 32.0,
+          "magnitude": {
+            "loading_pct": 101.1
+          },
+          "detected": false
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 208.3
+          },
+          "detected": true,
+          "nadir_hz": 59.689
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S02",
+          "duration_s": 174.0,
+          "magnitude": {
+            "v_pu": 0.892
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S08",
+          "duration_s": 55.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S04",
+          "duration_s": 542.0,
+          "magnitude": {
+            "loading_pct": 104.9
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S09",
+          "duration_s": 128.0,
+          "magnitude": {
+            "v_pu": 0.893
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S07",
+          "duration_s": 51.0,
+          "magnitude": {
+            "v_pu": 0.893
+          },
+          "detected": false
+        },
+        {
+          "event_type": "overload",
+          "scope": "S07",
+          "duration_s": 89.0,
+          "magnitude": {
+            "loading_pct": 102.5
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S03",
+          "duration_s": 34.0,
+          "magnitude": {
+            "loading_pct": 101.4
+          },
+          "detected": false
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 347.2
+          },
+          "detected": true,
+          "nadir_hz": 59.465
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 324.6
+          },
+          "detected": true,
+          "nadir_hz": 59.549
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S05",
+          "duration_s": 133.0,
+          "magnitude": {
+            "v_pu": 0.887
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S07",
+          "duration_s": 8.0,
+          "magnitude": {},
+          "detected": false
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S07",
+          "duration_s": 79.0,
+          "magnitude": {
+            "v_pu": 0.894
+          },
+          "detected": false
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S10",
+          "duration_s": 150.0,
+          "magnitude": {
+            "v_pu": 1.102
+          },
+          "detected": false
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S04",
+          "duration_s": 128.0,
+          "magnitude": {
+            "v_pu": 1.109
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S05",
+          "duration_s": 162.0,
+          "magnitude": {
+            "v_pu": 0.886
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S04",
+          "duration_s": 109.0,
+          "magnitude": {
+            "v_pu": 0.887
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S01",
+          "duration_s": 186.0,
+          "magnitude": {
+            "v_pu": 0.894
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S06",
+          "duration_s": 182.0,
+          "magnitude": {
+            "v_pu": 0.889
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S05",
+          "duration_s": 204.0,
+          "magnitude": {
+            "v_pu": 1.104
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S01",
+          "duration_s": 498.0,
+          "magnitude": {
+            "loading_pct": 102.6
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S09",
+          "duration_s": 70.0,
+          "magnitude": {
+            "v_pu": 0.893
+          },
+          "detected": false
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S10",
+          "duration_s": 62.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S07",
+          "duration_s": 64.0,
+          "magnitude": {
+            "loading_pct": 101.4
+          },
+          "detected": false
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S08",
+          "duration_s": 90.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S05",
+          "duration_s": 148.0,
+          "magnitude": {
+            "v_pu": 0.899
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S09",
+          "duration_s": 179.0,
+          "magnitude": {
+            "v_pu": 1.105
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S04",
+          "duration_s": 83.0,
+          "magnitude": {
+            "v_pu": 1.114
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 143.9
+          },
+          "detected": false,
+          "nadir_hz": 59.822
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S09",
+          "duration_s": 194.0,
+          "magnitude": {
+            "v_pu": 0.888
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S06",
+          "duration_s": 117.0,
+          "magnitude": {
+            "v_pu": 1.103
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 216.3
+          },
+          "detected": true,
+          "nadir_hz": 59.697
+        },
+        {
+          "event_type": "overload",
+          "scope": "S04",
+          "duration_s": 197.0,
+          "magnitude": {
+            "loading_pct": 103.2
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S09",
+          "duration_s": 176.0,
+          "magnitude": {
+            "v_pu": 1.103
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S06",
+          "duration_s": 296.0,
+          "magnitude": {
+            "loading_pct": 101.3
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 150.6
+          },
+          "detected": false,
+          "nadir_hz": 59.811
+        },
+        {
+          "event_type": "overload",
+          "scope": "S05",
+          "duration_s": 30.0,
+          "magnitude": {
+            "loading_pct": 102.5
+          },
+          "detected": false
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S10",
+          "duration_s": 85.0,
+          "magnitude": {
+            "v_pu": 1.109
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S02",
+          "duration_s": 222.0,
+          "magnitude": {
+            "v_pu": 1.062
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 298.2
+          },
+          "detected": true,
+          "nadir_hz": 59.582
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S07",
+          "duration_s": 146.0,
+          "magnitude": {
+            "v_pu": 1.106
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S02",
+          "duration_s": 57.0,
+          "magnitude": {
+            "v_pu": 1.052
+          },
+          "detected": false
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S04",
+          "duration_s": 65.0,
+          "magnitude": {
+            "v_pu": 1.106
+          },
+          "detected": false
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S08",
+          "duration_s": 87.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 305.9
+          },
+          "detected": true,
+          "nadir_hz": 59.58
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 260.3
+          },
+          "detected": true,
+          "nadir_hz": 59.667
+        },
+        {
+          "event_type": "overload",
+          "scope": "S03",
+          "duration_s": 346.0,
+          "magnitude": {
+            "loading_pct": 104.5
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S01",
+          "duration_s": 454.0,
+          "magnitude": {
+            "loading_pct": 102.2
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S03",
+          "duration_s": 224.0,
+          "magnitude": {
+            "v_pu": 0.893
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S10",
+          "duration_s": 89.0,
+          "magnitude": {
+            "loading_pct": 103.7
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S04",
+          "duration_s": 272.0,
+          "magnitude": {
+            "loading_pct": 102.7
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 312.2
+          },
+          "detected": true,
+          "nadir_hz": 59.588
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S08",
+          "duration_s": 105.0,
+          "magnitude": {
+            "v_pu": 1.106
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S07",
+          "duration_s": 5.0,
+          "magnitude": {},
+          "detected": false
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 129.2
+          },
+          "detected": false,
+          "nadir_hz": 59.839
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S04",
+          "duration_s": 128.0,
+          "magnitude": {
+            "v_pu": 0.893
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S03",
+          "duration_s": 547.0,
+          "magnitude": {
+            "loading_pct": 103.9
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S05",
+          "duration_s": 430.0,
+          "magnitude": {
+            "loading_pct": 103.0
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S10",
+          "duration_s": 3.0,
+          "magnitude": {},
+          "detected": false
+        },
+        {
+          "event_type": "overload",
+          "scope": "S07",
+          "duration_s": 515.0,
+          "magnitude": {
+            "loading_pct": 104.6
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S02",
+          "duration_s": 249.0,
+          "magnitude": {
+            "loading_pct": 101.2
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S09",
+          "duration_s": 199.0,
+          "magnitude": {
+            "v_pu": 1.104
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 124.2
+          },
+          "detected": false,
+          "nadir_hz": 59.825
+        },
+        {
+          "event_type": "overload",
+          "scope": "S07",
+          "duration_s": 235.0,
+          "magnitude": {
+            "loading_pct": 103.0
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S03",
+          "duration_s": 118.0,
+          "magnitude": {
+            "v_pu": 0.898
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S04",
+          "duration_s": 218.0,
+          "magnitude": {
+            "v_pu": 1.107
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 270.4
+          },
+          "detected": true,
+          "nadir_hz": 59.665
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S08",
+          "duration_s": 203.0,
+          "magnitude": {
+            "v_pu": 0.892
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S06",
+          "duration_s": 126.0,
+          "magnitude": {
+            "v_pu": 0.895
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 210.5
+          },
+          "detected": true,
+          "nadir_hz": 59.735
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S10",
+          "duration_s": 36.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S08",
+          "duration_s": 112.0,
+          "magnitude": {
+            "loading_pct": 100.6
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S09",
+          "duration_s": 29.0,
+          "magnitude": {
+            "v_pu": 1.101
+          },
+          "detected": false
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S05",
+          "duration_s": 124.0,
+          "magnitude": {
+            "v_pu": 1.102
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 290.4
+          },
+          "detected": true,
+          "nadir_hz": 59.633
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S06",
+          "duration_s": 186.0,
+          "magnitude": {
+            "v_pu": 0.892
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 163.0
+          },
+          "detected": false,
+          "nadir_hz": 59.821
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 221.3
+          },
+          "detected": true,
+          "nadir_hz": 59.739
+        },
+        {
+          "event_type": "overload",
+          "scope": "S07",
+          "duration_s": 35.0,
+          "magnitude": {
+            "loading_pct": 104.9
+          },
+          "detected": false
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S08",
+          "duration_s": 211.0,
+          "magnitude": {
+            "v_pu": 0.899
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 205.2
+          },
+          "detected": true,
+          "nadir_hz": 59.742
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 288.1
+          },
+          "detected": true,
+          "nadir_hz": 59.678
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S08",
+          "duration_s": 168.0,
+          "magnitude": {
+            "v_pu": 0.886
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S10",
+          "duration_s": 561.0,
+          "magnitude": {
+            "loading_pct": 104.5
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S01",
+          "duration_s": 142.0,
+          "magnitude": {
+            "v_pu": 1.061
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 235.9
+          },
+          "detected": true,
+          "nadir_hz": 59.707
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S02",
+          "duration_s": 91.0,
+          "magnitude": {
+            "v_pu": 0.897
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 158.4
+          },
+          "detected": false,
+          "nadir_hz": 59.811
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S02",
+          "duration_s": 50.0,
+          "magnitude": {
+            "v_pu": 1.064
+          },
+          "detected": false
+        },
+        {
+          "event_type": "overload",
+          "scope": "S01",
+          "duration_s": 464.0,
+          "magnitude": {
+            "loading_pct": 101.2
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S03",
+          "duration_s": 274.0,
+          "magnitude": {
+            "loading_pct": 104.4
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S09",
+          "duration_s": 115.0,
+          "magnitude": {
+            "v_pu": 1.101
+          },
+          "detected": false
+        },
+        {
+          "event_type": "overload",
+          "scope": "S09",
+          "duration_s": 59.0,
+          "magnitude": {
+            "loading_pct": 102.2
+          },
+          "detected": false
+        },
+        {
+          "event_type": "overload",
+          "scope": "S08",
+          "duration_s": 316.0,
+          "magnitude": {
+            "loading_pct": 104.6
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S02",
+          "duration_s": 61.0,
+          "magnitude": {
+            "v_pu": 1.06
+          },
+          "detected": false
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S01",
+          "duration_s": 193.0,
+          "magnitude": {
+            "v_pu": 0.885
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S06",
+          "duration_s": 123.0,
+          "magnitude": {
+            "v_pu": 0.89
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S10",
+          "duration_s": 147.0,
+          "magnitude": {
+            "loading_pct": 104.5
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S03",
+          "duration_s": 69.0,
+          "magnitude": {
+            "v_pu": 1.113
+          },
+          "detected": false
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S10",
+          "duration_s": 25.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 216.2
+          },
+          "detected": true,
+          "nadir_hz": 59.746
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S10",
+          "duration_s": 83.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S02",
+          "duration_s": 380.0,
+          "magnitude": {
+            "loading_pct": 104.5
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S04",
+          "duration_s": 515.0,
+          "magnitude": {
+            "loading_pct": 102.0
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S09",
+          "duration_s": 415.0,
+          "magnitude": {
+            "loading_pct": 103.6
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S10",
+          "duration_s": 97.0,
+          "magnitude": {
+            "v_pu": 1.109
+          },
+          "detected": false
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 132.6
+          },
+          "detected": false,
+          "nadir_hz": 59.851
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 310.1
+          },
+          "detected": true,
+          "nadir_hz": 59.633
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S06",
+          "duration_s": 37.0,
+          "magnitude": {
+            "v_pu": 0.892
+          },
+          "detected": false
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S07",
+          "duration_s": 77.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S01",
+          "duration_s": 218.0,
+          "magnitude": {
+            "v_pu": 1.052
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S02",
+          "duration_s": 79.0,
+          "magnitude": {
+            "v_pu": 0.894
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S07",
+          "duration_s": 48.0,
+          "magnitude": {
+            "v_pu": 1.112
+          },
+          "detected": false
+        },
+        {
+          "event_type": "overload",
+          "scope": "S02",
+          "duration_s": 219.0,
+          "magnitude": {
+            "loading_pct": 101.5
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S03",
+          "duration_s": 202.0,
+          "magnitude": {
+            "v_pu": 1.104
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S06",
+          "duration_s": 84.0,
+          "magnitude": {
+            "v_pu": 1.108
+          },
+          "detected": false
+        },
+        {
+          "event_type": "overload",
+          "scope": "S01",
+          "duration_s": 140.0,
+          "magnitude": {
+            "loading_pct": 100.6
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S08",
+          "duration_s": 34.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S07",
+          "duration_s": 221.0,
+          "magnitude": {
+            "v_pu": 1.103
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S08",
+          "duration_s": 135.0,
+          "magnitude": {
+            "loading_pct": 102.0
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S09",
+          "duration_s": 36.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S05",
+          "duration_s": 583.0,
+          "magnitude": {
+            "loading_pct": 104.3
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 254.8
+          },
+          "detected": true,
+          "nadir_hz": 59.693
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S08",
+          "duration_s": 41.0,
+          "magnitude": {
+            "v_pu": 0.885
+          },
+          "detected": false
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S08",
+          "duration_s": 48.0,
+          "magnitude": {
+            "v_pu": 0.897
+          },
+          "detected": false
+        },
+        {
+          "event_type": "overload",
+          "scope": "S05",
+          "duration_s": 486.0,
+          "magnitude": {
+            "loading_pct": 103.0
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S09",
+          "duration_s": 73.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S09",
+          "duration_s": 138.0,
+          "magnitude": {
+            "v_pu": 1.11
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S06",
+          "duration_s": 195.0,
+          "magnitude": {
+            "loading_pct": 104.7
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 306.9
+          },
+          "detected": true,
+          "nadir_hz": 59.591
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S07",
+          "duration_s": 168.0,
+          "magnitude": {
+            "v_pu": 1.105
+          },
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S08",
+          "duration_s": 44.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "breaker_open",
+          "scope": "S08",
+          "duration_s": 112.0,
+          "magnitude": {},
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S06",
+          "duration_s": 211.0,
+          "magnitude": {
+            "v_pu": 0.892
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 346.1
+          },
+          "detected": true,
+          "nadir_hz": 59.523
+        },
+        {
+          "event_type": "overload",
+          "scope": "S01",
+          "duration_s": 391.0,
+          "magnitude": {
+            "loading_pct": 101.1
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S10",
+          "duration_s": 95.0,
+          "magnitude": {
+            "v_pu": 1.103
+          },
+          "detected": false
+        },
+        {
+          "event_type": "overload",
+          "scope": "S10",
+          "duration_s": 368.0,
+          "magnitude": {
+            "loading_pct": 101.5
+          },
+          "detected": true
+        },
+        {
+          "event_type": "undervoltage",
+          "scope": "S05",
+          "duration_s": 135.0,
+          "magnitude": {
+            "v_pu": 0.886
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S06",
+          "duration_s": 24.0,
+          "magnitude": {
+            "loading_pct": 101.5
+          },
+          "detected": false
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S07",
+          "duration_s": 224.0,
+          "magnitude": {
+            "v_pu": 1.107
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overload",
+          "scope": "S05",
+          "duration_s": 501.0,
+          "magnitude": {
+            "loading_pct": 103.9
+          },
+          "detected": true
+        },
+        {
+          "event_type": "overvoltage",
+          "scope": "S08",
+          "duration_s": 112.0,
+          "magnitude": {
+            "v_pu": 1.115
+          },
+          "detected": true
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 244.4
+          },
+          "detected": true,
+          "nadir_hz": 59.682
+        },
+        {
+          "event_type": "generation_trip",
+          "scope": "SIN",
+          "duration_s": 300.0,
+          "magnitude": {
+            "mw": 265.0
+          },
+          "detected": true,
+          "nadir_hz": 59.601
+        }
+      ]
+    }
+  }
+}

@@ -1,6 +1,6 @@
 """The stream processor: Kafka -> windowed aggregates and alerts -> Iceberg tables and the alerts topic.
 
-    python -m gridtelemetry.streaming.job                    # keep running, a micro-batch every 30 s
+    python -m gridtelemetry.streaming.job                    # keep running, a micro-batch every 10 s
     python -m gridtelemetry.streaming.job --available-now    # process what is in Kafka, then stop
 
 Three streaming queries, each with its own checkpoint (so a restart resumes where it stopped):
@@ -115,7 +115,7 @@ def minute_sink(settings: Settings):
 
 
 def start(spark: SparkSession, checkpoints: str, settings: Settings | None = None,
-          available_now: bool = False, interval: str = "30 seconds", max_offsets: int | None = None,
+          available_now: bool = False, interval: str = "10 seconds", max_offsets: int | None = None,
           starting_offsets: str = "earliest"):
     settings = settings or Settings.from_env()
     create_tables(spark)
@@ -157,7 +157,7 @@ def main() -> None:
     ap.add_argument("--warehouse", default=str(REPO / "data" / "warehouse"))
     ap.add_argument("--checkpoints", default=str(REPO / "data" / "checkpoints"))
     ap.add_argument("--available-now", action="store_true", help="process what is in Kafka, then stop")
-    ap.add_argument("--interval", default="30 seconds")
+    ap.add_argument("--interval", default="10 seconds")
     a = ap.parse_args()
     spark = build_spark(a.warehouse)
     spark.sparkContext.setLogLevel("WARN")

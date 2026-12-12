@@ -44,8 +44,10 @@ class GridSimulator:
         self._state = {s.id: _State() for s in self.substations}
 
     # ------------------------------------------------------------------ #
-    def schedule(self, start: datetime, duration_s: int, events_per_hour: float = 6.0) -> list[GridEvent]:
-        return ev.random_schedule(start, duration_s, self.substations, self.rng, events_per_hour)
+    def schedule(self, start: datetime, duration_s: int, events_per_hour: float = 6.0,
+                 profile: str = "standard") -> list[GridEvent]:
+        return ev.random_schedule(start, duration_s, self.substations, self.rng, events_per_hour,
+                                  profile=profile)
 
     def run(self, start: datetime, duration_s: int, events: list[GridEvent] | None = None
             ) -> Iterator[tuple[datetime, list[dict]]]:
