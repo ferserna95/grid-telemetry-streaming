@@ -169,9 +169,15 @@ data "aws_iam_policy_document" "deploy" {
     resources = ["arn:aws:s3:::${local.prefix}-lake-*", "arn:aws:s3:::${local.prefix}-lake-*/*"]
   }
   statement {
-    sid       = "GlueCatalog"
-    actions   = ["glue:*Database*", "glue:*Table*", "glue:*Partition*", "glue:GetCatalogImportStatus", "glue:GetTags", "glue:TagResource", "glue:UntagResource"]
-    resources = ["${local.arn_glue}:catalog", "${local.arn_glue}:database/grid_telemetry", "${local.arn_glue}:table/grid_telemetry/*"]
+    sid     = "GlueCatalog"
+    actions = ["glue:*Database*", "glue:*Table*", "glue:*Partition*", "glue:GetCatalogImportStatus", "glue:GetTags", "glue:TagResource", "glue:UntagResource"]
+    # DeleteDatabase is also checked against the database's functions, even when it has none
+    resources = [
+      "${local.arn_glue}:catalog",
+      "${local.arn_glue}:database/grid_telemetry",
+      "${local.arn_glue}:table/grid_telemetry/*",
+      "${local.arn_glue}:userDefinedFunction/grid_telemetry/*",
+    ]
   }
   statement {
     sid       = "GlueReadDefault" # Athena looks up the default database when it starts a query
