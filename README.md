@@ -4,7 +4,32 @@
 
 📊 **[Live dashboard](https://ferserna95.github.io/grid-telemetry-streaming/)**: one complete run of the pipeline, and how well the detection does.
 
-> 🚧 Work in progress. This README grows phase by phase.
+[![CI](https://github.com/ferserna95/grid-telemetry-streaming/actions/workflows/ci.yml/badge.svg)](https://github.com/ferserna95/grid-telemetry-streaming/actions/workflows/ci.yml)
+[![Weekly pipeline run](https://github.com/ferserna95/grid-telemetry-streaming/actions/workflows/pages.yml/badge.svg)](https://github.com/ferserna95/grid-telemetry-streaming/actions/workflows/pages.yml)
+
+## At a glance
+
+```mermaid
+%%{init: {'theme': 'default'}}%%
+flowchart LR
+    XM["XM demand + CREG limits"] --> SIM["Substation simulator<br/>10 substations, 1 reading/s"]
+    SIM -- "JSON Schema contracts" --> K[("Kafka<br/>telemetry · ground-truth")]
+    SIM -. "same messages" .-> KIN[("Kinesis<br/>tested on moto")]
+    K --> SS["Spark Structured Streaming<br/>event-time windows, CREG rules"]
+    SS --> ICE[("Apache Iceberg<br/>local or S3 + Glue")]
+    SS --> AL[("Kafka: alerts")]
+    SS --> PG[("Postgres")] --> GF["Grafana, live"]
+    ICE --> ATH["Athena"]
+    ICE --> WEB["GitHub Pages dashboard,<br/>rebuilt weekly"]
+```
+
+* **Detection, measured against labels:** 221 of 221 injected grid events detected with no false alarm over 24 simulated hours; 77 % on a scenario built to break the rules, still with no false alarm ([details](#detection-quality)).
+* **Delivery guarantees, tested against a real broker:** idempotent producer, at-least-once consumer into an idempotent sink, dead-letter topic; a consumer killed mid-batch ends with exactly the readings that were published.
+* **Runs every week, in public:** a GitHub Actions workflow runs the whole pipeline on a fresh seed and publishes the [dashboard](https://ferserna95.github.io/grid-telemetry-streaming/); it fails if one event is missed or one alert is false.
+* **Runs on AWS:** Terraform creates S3, Glue and Athena, the pipeline writes Iceberg tables there, Athena checks them, and everything is destroyed in the same run ([results](#on-aws)).
+* **Colombian grid:** demand and inertia from XM data, limits from CREG regulation, physics checked by the tests.
+
+**Stack:** Python · Apache Kafka (KRaft) · Spark Structured Streaming · Apache Iceberg · PostgreSQL · Grafana · Docker Compose · Terraform · AWS (S3, Glue Data Catalog, Athena, IAM with OIDC; Kinesis client) · GitHub Actions · pytest.
 
 ## Run it locally
 
@@ -153,7 +178,7 @@ Two views of the same pipeline:
 | | Where | Data | For |
 |---|---|---|---|
 | **Grafana** | http://localhost:3000, local | live: refreshes every 10 s | watching the stream as it runs |
-| **Static dashboard** | [GitHub Pages](https://ferserna95.github.io/grid-telemetry-streaming/) | one complete run, committed | anyone, without running anything |
+| **Static dashboard** | [GitHub Pages](https://ferserna95.github.io/grid-telemetry-streaming/) | one complete run, rebuilt every Monday | anyone, without running anything |
 
 **Grafana** reads a Postgres serving layer. The `minute` and `labels` queries upsert each micro-batch's 1-minute aggregates, alerts and event labels into Postgres (`ON CONFLICT DO NOTHING`, so replayed batches change nothing); Iceberg keeps the full history. The dashboard is provisioned from code ([`build_grafana_dashboard.py`](scripts/build_grafana_dashboard.py)) and shows system frequency, voltage and loading per substation against the CREG limits, every injected event with whether it was detected and how long it took, and the latest alerts.
 
@@ -180,7 +205,20 @@ The same pipeline writes its Iceberg tables to **Amazon S3**, registered in the 
 4. Athena, a different engine, counts the rows and checks them against the pipeline's numbers ([`athena_check.py`](scripts/athena_check.py)).
 5. `terraform destroy`, even when a step fails, then a check that the bucket, database and workgroup are gone.
 
-**Cost and safety.** A run costs a few cents: S3 and Athena for under an hour, Athena queries capped at 1 GB scanned. The bucket's objects expire after 3 days in case a run ever fails to clean up. GitHub authenticates with OIDC: no stored keys. The role it assumes can only touch this project's bucket, Glue database and Athena workgroup, and only from the `aws` environment, which needs the owner's approval for each run. The state bucket and that role are created once by [`infra/aws/bootstrap`](infra/aws/bootstrap/main.tf).
+**A real run** ([AWS #2](https://github.com/ferserna95/grid-telemetry-streaming/actions/runs/49318519974), 30 simulated minutes, 14 Dec 2026). Athena, reading the Iceberg tables from S3 through Glue, matched the pipeline on every count:
+
+| Check | Athena | Pipeline |
+|---|---:|---:|
+| readings in `telemetry_raw` | 18,000 | 18,000 |
+| alerts | 25 | 25 |
+| injected events in `ground_truth` | 6 | 6 |
+| substations in `telemetry_1min` | 10 | 10 |
+
+Compaction took `telemetry_raw` and `telemetry_1min` from 16 files and 16 snapshots each to 1 and 1, and `alerts` from 10 to 1. Each Athena query scanned under 0.01 MB. `terraform destroy` removed the 6 resources and the last step confirmed nothing was left.
+
+**What the first run caught.** Run #1 passed the pipeline and the Athena check, then `terraform destroy` was denied: Glue checks `DeleteDatabase` against the database's user-defined functions too, even when there are none, and the role did not allow that resource. The cleanup check flagged the bucket and database left behind. The role now covers it ([`bootstrap`](infra/aws/bootstrap/main.tf)), and run #2 cleaned everything up.
+
+**Cost and safety.** A run costs a few cents: S3 and Athena for under an hour, Athena queries capped at 1 GB scanned. The bucket's objects expire after 3 days in case a run ever fails to clean up, and the last step fails the run if anything is left. GitHub authenticates with OIDC: no stored keys. The role it assumes can only touch this project's bucket, Glue database and Athena workgroup, and only from the `aws` environment, which needs the owner's approval for each run. The state bucket and that role are created by [`infra/aws/bootstrap`](infra/aws/bootstrap/main.tf), whose own state is kept in that bucket.
 
 **Kinesis.** [`kinesis.py`](src/gridtelemetry/kinesis.py) publishes the same messages to Amazon Kinesis Data Streams (`--transport kinesis`), keyed by substation so each one stays ordered on its shard, in PutRecords batches with retries for throttled records. Kinesis is not available on the AWS Free plan this project runs on, so it is tested against [moto](https://github.com/getmoto/moto), an open-source AWS emulator, not against real Kinesis.
 
