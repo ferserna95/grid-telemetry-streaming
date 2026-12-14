@@ -7,12 +7,20 @@
 # The GitHub OIDC provider already exists in the account (one per account), so it is
 # looked up, not created.
 #
-# Applied once by the account owner (CloudShell or a local admin profile):
-#   terraform -chdir=infra/aws/bootstrap init && terraform -chdir=infra/aws/bootstrap apply
-# Its own state is local and small (ignored by git).
+# Applied by the account owner (CloudShell or a local admin profile). Its state lives in
+# the bucket it creates, under its own key, so it does not depend on one machine:
+#   terraform init -backend-config="bucket=grid-telemetry-tfstate-<account>"
+#   terraform apply
+# On a new account the bucket does not exist yet: the first apply runs with the backend
+# block commented out, then `terraform init -migrate-state` moves the state into it.
 # --------------------------------------------------------------------------- #
 terraform {
   required_version = ">= 1.10"
+  backend "s3" {
+    key          = "grid-telemetry/bootstrap/terraform.tfstate"
+    region       = "us-east-1"
+    use_lockfile = true
+  }
   required_providers {
     aws = {
       source  = "hashicorp/aws"
