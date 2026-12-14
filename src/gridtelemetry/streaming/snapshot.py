@@ -35,6 +35,17 @@ def end_offsets(topic: str, settings: Settings | None = None) -> str:
     return json.dumps({topic: ends})
 
 
+def provenance() -> dict:
+    """Where this run was produced: a GitHub Actions run (public logs) or a local machine."""
+    env = os.environ
+    if env.get("GITHUB_RUN_ID"):
+        repo = f"{env['GITHUB_SERVER_URL']}/{env['GITHUB_REPOSITORY']}"
+        return {"where": "github-actions", "run_number": int(env.get("GITHUB_RUN_NUMBER", 0)),
+                "run_url": f"{repo}/actions/runs/{env['GITHUB_RUN_ID']}", "event": env.get("GITHUB_EVENT_NAME"),
+                "commit": env.get("GITHUB_SHA", "")[:7], "commit_url": f"{repo}/commit/{env.get('GITHUB_SHA', '')}"}
+    return {"where": "local"}
+
+
 def _iso(t: datetime) -> str:
     return t.replace(tzinfo=COLOMBIA_TZ).isoformat(timespec="seconds")
 
@@ -80,6 +91,7 @@ def export(spark, run_id: str, t0: datetime, minutes: float, readings: int) -> d
     false_alarms = sum(not any(hit(a, e) for e in labels) for a in alerts)
     return {
         "generated": datetime.now(COLOMBIA_TZ).isoformat(timespec="seconds"), "run_id": run_id,
+        "provenance": provenance(),
         "start": t0.isoformat(timespec="seconds"), "minutes": minutes, "readings": readings,
         "frequency": [[_iso(t), round(v[0], 4), round(v[1], 4)] for t, v in sorted(freq.items())],
         "substations": [dict(s, v_min=round(s["v_min"], 4), v_max=round(s["v_max"], 4),

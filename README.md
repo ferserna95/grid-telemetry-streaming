@@ -163,11 +163,11 @@ docker compose --profile spark up -d spark
 docker compose --profile spark run --rm --no-deps spark python -m gridtelemetry.producer --minutes 10 --speed 1 --events-per-hour 40
 ```
 
-**The static dashboard** is built from a real run: [`snapshot.py`](src/gridtelemetry/streaming/snapshot.py) publishes an hour of telemetry to Kafka, runs the streaming job over exactly that run, and exports what it wrote to Iceberg ([`docs/snapshot/run.json`](docs/snapshot/run.json)). [`build_site.py`](scripts/build_site.py) puts it into one HTML page with the detection-quality results; a workflow publishes it to GitHub Pages.
+**The static dashboard** is rebuilt every Monday by a [workflow](.github/workflows/pages.yml) that runs the whole pipeline on a GitHub Actions machine: Kafka in Docker, an hour of simulated telemetry (a new seed each week), the Spark streaming job over exactly that run, Iceberg tables, and scoring against the injected events. The run fails, and the page keeps the previous run, if any event is missed or any alert is false. The page links to the run that produced it, where the logs, a summary and the exported data ([`snapshot.py`](src/gridtelemetry/streaming/snapshot.py)) stay public. Nothing is committed back to the repository. [`docs/snapshot/run.json`](docs/snapshot/run.json) is an example run made locally.
 
 ```bash
 docker compose --profile spark run --rm --no-deps -e POSTGRES_DSN= spark python -m gridtelemetry.streaming.snapshot
-python scripts/build_site.py      # -> _site/index.html
+python scripts/build_site.py      # -> _site/index.html (add --run path/to/run.json for another run)
 ```
 
 ## Data and standards

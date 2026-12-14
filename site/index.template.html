@@ -53,6 +53,7 @@
     Spark Structured Streaming, which detects violations of the CREG operating limits in real time. This page shows
     one complete run of that pipeline, and how well the detection does.</p>
   <div class="meta" id="meta"></div>
+  <div class="meta" id="prov"></div>
 
   <div class="kpis" id="kpis"></div>
 
@@ -136,6 +137,13 @@ const s = run.summary;
 document.getElementById("meta").textContent =
   `Run ${run.run_id} · ${run.minutes} simulated minutes from ${fmtFull(new Date(run.start))} (Colombia time) · ` +
   `${run.readings.toLocaleString("en")} readings · generated ${fmtFull(new Date(run.generated))}`;
+const prov = run.provenance || {where: "local"};
+document.getElementById("prov").innerHTML = prov.where === "github-actions"
+  ? `Produced by <a href="${prov.run_url}">GitHub Actions run #${prov.run_number}</a> ` +
+    `(${prov.event === "schedule" ? "weekly schedule" : prov.event === "workflow_dispatch" ? "started by hand" : "on push"}) ` +
+    `from commit <a href="${prov.commit_url}"><code>${prov.commit}</code></a>: the run's logs and data are public there. ` +
+    `A fresh run replaces this page every Monday.`
+  : "Produced on a local machine (example run committed to the repository).";
 const live = lat.find(r => r.label === "trigger 10 s") || lat[lat.length - 1];
 const std = evaln.scenarios.standard.by_type.all, hard = evaln.scenarios.hard.by_type.all;
 const kpis = [

@@ -1,11 +1,16 @@
 name: Pages
 
-# Publishes the static dashboard (site/index.template.html + the committed run snapshot and evaluation).
+# Runs the whole pipeline on a GitHub runner and publishes the result as the public dashboard:
+# simulator -> Kafka -> Spark Structured Streaming -> Iceberg -> scored against the injected events -> page.
+# Every Monday, on demand, and when the page or its inputs change. Nothing is committed back:
+# the page is built from this run, and the run's logs and data stay attached to it.
 on:
+  schedule:
+    - cron: "0 11 * * 1"          # Mondays 11:00 UTC (06:00 in Colombia)
+  workflow_dispatch:
   push:
     branches: [main]
-    paths: ["docs/**", "site/**", "scripts/build_site.py", ".github/workflows/pages.yml"]
-  workflow_dispatch:
+    paths: ["src/**", "site/**", "docs/evaluation/**", "scripts/build_site.py", ".github/workflows/pages.yml"]
 
 permissions:
   contents: read
@@ -14,23 +19,80 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  build:
+  run-pipeline:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python scripts/build_site.py
+          cache: pip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: pip install -e ".[dev,spark]"
+      - name: Cache Spark connector jars
+        uses: actions/cache@v4
+        with:
+          path: ~/.ivy2
+          key: ivy-spark-3.5.3-kafka-iceberg-1.6.1
+      - name: Fetch Spark connectors (Kafka, Iceberg), with retries
+        run: |
+          for i in 1 2 3 4 5; do
+            python -c "from pyspark.sql import SparkSession; from gridtelemetry.streaming.job import PACKAGES; SparkSession.builder.master('local[1]').config('spark.jars.packages', PACKAGES).getOrCreate().stop()" && exit 0
+            echo "attempt $i failed, retrying in $((i * 15)) s"; sleep $((i * 15))
+          done
+          exit 1
+      - name: Start Kafka and create topics
+        run: |
+          docker compose up -d kafka
+          docker compose run --rm kafka-init
+
+      - name: Run the pipeline (one simulated hour, seed = ISO week)
+        run: python -m gridtelemetry.streaming.snapshot --minutes 60 --rate 12 --seed "$(date -u +%G%V)" --out run/run.json
+
+      - name: Check the result
+        run: |
+          python - <<'PY'
+          import json, os
+          r = json.load(open("run/run.json"))
+          s = r["summary"]
+          lines = ["## Pipeline run", "",
+                   f"Run `{r['run_id']}`: {r['minutes']:.0f} simulated minutes from {r['start']}, "
+                   f"{r['readings']:,} readings, {r['pipeline_seconds']} s of processing.", "",
+                   "| Events injected | Detected | Missed | Still open | Alerts | False alarms |",
+                   "|---:|---:|---:|---:|---:|---:|",
+                   f"| {s['events']} | {s['detected']} | {s['missed']} | {s['open']} | {s['alerts']} | {s['false_alarms']} |"]
+          open(os.environ["GITHUB_STEP_SUMMARY"], "a").write("\n".join(lines) + "\n")
+          print(json.dumps(s))
+          # standard events are clear violations: all of them are caught and nothing else raises an alert
+          assert s["false_alarms"] == 0, "false alarms"
+          assert s["missed"] == 0, "missed events"
+          assert r["readings"] == round(r["minutes"] * 60) * 10, "every second of every substation arrived"
+          PY
+
+      - name: Build the page
+        run: python scripts/build_site.py --run run/run.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-run
+          path: run/run.json
+      - name: Broker logs on failure
+        if: failure()
+        run: docker compose logs kafka | tail -n 200
+      - if: always()
+        run: docker compose down -v
 
   deploy:
-    needs: build
+    needs: run-pipeline
     runs-on: ubuntu-latest
     environment:
       name: github-pages
