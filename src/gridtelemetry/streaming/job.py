@@ -31,13 +31,16 @@ from gridtelemetry.config import Settings
 from gridtelemetry.streaming.transforms import detect, parse, parse_labels, to_kafka, window_aggregates
 
 SPARK_VERSION = "3.5.3"
+ICEBERG_VERSION = "1.6.1"
+# Where the Iceberg catalog lives: "hadoop" (a local folder) or "glue" (AWS Glue Data Catalog, data in S3).
+CATALOG_TYPE = os.environ.get("ICEBERG_CATALOG", "hadoop")
 PACKAGES = ",".join([
     f"org.apache.spark:spark-sql-kafka-0-10_2.12:{SPARK_VERSION}",
-    "org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.6.1",
-])
+    f"org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:{ICEBERG_VERSION}",
+] + ([f"org.apache.iceberg:iceberg-aws-bundle:{ICEBERG_VERSION}"] if CATALOG_TYPE == "glue" else []))
 REPO = Path(__file__).resolve().parents[3]
 CATALOG = "lake"
-NS = f"{CATALOG}.grid"
+NS = f"{CATALOG}.{os.environ.get('ICEBERG_NAMESPACE', 'grid')}"   # on Glue: the database
 
 DDL = {
     "telemetry_raw": """
@@ -81,14 +84,25 @@ def _serve(df: DataFrame, table: str, columns: list[str], time_columns: list[str
 
 
 def build_spark(warehouse: str, master: str | None = None) -> SparkSession:
-    return (
+    """``warehouse``: a local folder, or with ICEBERG_CATALOG=glue an s3:// path (ICEBERG_WAREHOUSE wins)."""
+    builder = (
         SparkSession.builder.appName("grid-telemetry-detector")
         .master(master or os.environ.get("SPARK_MASTER", "local[2]"))
         .config("spark.jars.packages", PACKAGES)
         .config("spark.sql.extensions", "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions")
         .config(f"spark.sql.catalog.{CATALOG}", "org.apache.iceberg.spark.SparkCatalog")
-        .config(f"spark.sql.catalog.{CATALOG}.type", "hadoop")
-        .config(f"spark.sql.catalog.{CATALOG}.warehouse", warehouse)
+    )
+    if CATALOG_TYPE == "glue":
+        # Tables registered in AWS Glue, files written straight to S3 (credentials from the environment).
+        builder = (builder
+                   .config(f"spark.sql.catalog.{CATALOG}.catalog-impl", "org.apache.iceberg.aws.glue.GlueCatalog")
+                   .config(f"spark.sql.catalog.{CATALOG}.io-impl", "org.apache.iceberg.aws.s3.S3FileIO")
+                   .config(f"spark.sql.catalog.{CATALOG}.warehouse", os.environ.get("ICEBERG_WAREHOUSE", warehouse)))
+    else:
+        builder = (builder.config(f"spark.sql.catalog.{CATALOG}.type", "hadoop")
+                   .config(f"spark.sql.catalog.{CATALOG}.warehouse", warehouse))
+    return (
+        builder
         # foreachBatch runs on a cloned session; with the catalog cache on (30 s), the main session
         # keeps reading the table version it loaded before the MERGE commits.
         .config(f"spark.sql.catalog.{CATALOG}.cache-enabled", "false")

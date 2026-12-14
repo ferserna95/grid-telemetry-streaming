@@ -1,0 +1,131 @@
+name: AWS
+
+# The pipeline on AWS, end to end, then everything torn down:
+#   terraform apply (S3 lake, Glue database, Athena workgroup)
+#   -> simulator -> Kafka -> Spark Structured Streaming -> Iceberg tables in S3, registered in Glue
+#   -> Iceberg compaction -> Athena reads the tables and checks them against the pipeline's counts
+#   -> terraform destroy (always, even when a step fails) -> check that nothing is left.
+# Started by hand only, and the "aws" environment requires the repository owner's approval.
+# Credentials: GitHub OIDC -> a role limited to this project's resources. No stored keys.
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Simulated minutes"
+        default: "30"
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: aws
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: us-east-1
+  ICEBERG_CATALOG: glue
+  ICEBERG_NAMESPACE: grid_telemetry
+  TF_IN_AUTOMATION: "1"
+
+jobs:
+  deploy-run-destroy:
+    runs-on: ubuntu-latest
+    environment: aws
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.10.5"
+          terraform_wrapper: false
+      - run: pip install -e ".[dev,spark,aws]"
+
+      - name: AWS credentials (OIDC, temporary)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          role-session-name: grid-telemetry-${{ github.run_id }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Terraform apply
+        id: apply
+        working-directory: infra/aws
+        run: |
+          terraform init -input=false -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}"
+          terraform apply -input=false -auto-approve
+          echo "ICEBERG_WAREHOUSE=$(terraform output -raw warehouse)" >> "$GITHUB_ENV"
+          echo "WORKGROUP=$(terraform output -raw athena_workgroup)" >> "$GITHUB_ENV"
+
+      - name: Cache Spark connector jars
+        uses: actions/cache@v4
+        with:
+          path: ~/.ivy2
+          key: ivy-spark-3.5.3-kafka-iceberg-aws-1.6.1
+      - name: Fetch Spark connectors (Kafka, Iceberg, Iceberg AWS), with retries
+        run: |
+          for i in 1 2 3 4 5; do
+            python -c "from pyspark.sql import SparkSession; from gridtelemetry.streaming.job import PACKAGES; SparkSession.builder.master('local[1]').config('spark.jars.packages', PACKAGES).getOrCreate().stop()" && exit 0
+            echo "attempt $i failed, retrying in $((i * 15)) s"; sleep $((i * 15))
+          done
+          exit 1
+      - name: Start Kafka and create topics
+        run: |
+          docker compose up -d kafka
+          docker compose run --rm kafka-init
+
+      - name: Run the pipeline into S3 + Glue
+        run: python -m gridtelemetry.streaming.snapshot --minutes "${{ inputs.minutes }}" --rate 12 --seed "${{ github.run_number }}" --out run/run.json
+      - name: Compact the Iceberg tables
+        run: python -m gridtelemetry.streaming.maintenance --out run/maintenance.json
+      - name: Athena reads the tables
+        run: python scripts/athena_check.py run/run.json --workgroup "$WORKGROUP" --database "$ICEBERG_NAMESPACE"
+
+      - name: Summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os, pathlib
+          out = ["## Pipeline on AWS", ""]
+          if pathlib.Path("run/run.json").exists():
+              s = json.load(open("run/run.json"))["summary"]
+              out += [f"Detected {s['detected']} of {s['events']} injected events, {s['alerts']} alerts, "
+                      f"{s['false_alarms']} false alarms.", ""]
+          if pathlib.Path("run/maintenance.json").exists():
+              out += ["| Iceberg table | Files before | Files after | Snapshots before | after |", "|---|---:|---:|---:|---:|"]
+              for t, r in json.load(open("run/maintenance.json")).items():
+                  out.append(f"| {t} | {r['before']['files']} | {r['after']['files']} | "
+                             f"{r['before']['snapshots']} | {r['after']['snapshots']} |")
+          open(os.environ["GITHUB_STEP_SUMMARY"], "a").write("\n".join(out) + "\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aws-run
+          path: run/
+          if-no-files-found: ignore
+
+      - name: Terraform destroy (always)
+        if: always() && steps.apply.outcome != 'skipped'
+        working-directory: infra/aws
+        run: terraform destroy -input=false -auto-approve
+      - name: Check that nothing is left
+        if: always() && steps.apply.outcome != 'skipped'
+        run: |
+          left=0
+          bucket="grid-telemetry-lake-$(aws sts get-caller-identity --query Account --output text)"
+          aws s3api head-bucket --bucket "$bucket" 2>/dev/null && { echo "bucket $bucket still exists"; left=1; }
+          aws glue get-database --name "$ICEBERG_NAMESPACE" >/dev/null 2>&1 && { echo "Glue database still exists"; left=1; }
+          aws athena get-work-group --work-group grid-telemetry >/dev/null 2>&1 && { echo "Athena workgroup still exists"; left=1; }
+          [ $left = 0 ] && echo "Nothing left: bucket, Glue database and Athena workgroup are gone." | tee -a "$GITHUB_STEP_SUMMARY"
+          exit $left
+      - if: always()
+        run: docker compose down -v

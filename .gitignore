@@ -7,3 +7,7 @@ data/warehouse/
 data/checkpoints/
 data/*.sqlite
 _site/
+infra/aws/**/.terraform/
+infra/aws/**/*.tfstate
+infra/aws/**/*.tfstate.*
+infra/aws/**/tfplan

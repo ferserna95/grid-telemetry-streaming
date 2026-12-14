@@ -139,7 +139,7 @@ Precision is 100 % in both scenarios (2,084 alerts, none outside an event). The 
 | Time to detect, in event time (standard) | 63 s | 1-minute windows: an alert exists only when its minute closes |
 | Pipeline delay, live: minute closes → alert in Kafka | 66 s | 30 s watermark + one micro-batch to advance it + one to emit the window |
 
-The pipeline delay was measured on a live run (simulator at real time, streaming job in Docker): 102 s with a micro-batch every 30 s, 66 s every 10 s, which is now the default ([`measure_latency.py`](scripts/measure_latency.py), [`latency.json`](docs/evaluation/latency.json)). Shorter triggers commit to Iceberg more often, so the tables collect more small files; compaction is part of the AWS phase.
+The pipeline delay was measured on a live run (simulator at real time, streaming job in Docker): 102 s with a micro-batch every 30 s, 66 s every 10 s, which is now the default ([`measure_latency.py`](scripts/measure_latency.py), [`latency.json`](docs/evaluation/latency.json)). Shorter triggers commit to Iceberg more often, so the tables collect more small files; compaction (below, On AWS) merges them.
 
 ```bash
 docker compose --profile spark run --rm spark python -m gridtelemetry.streaming.evaluate --hours 24
@@ -169,6 +169,20 @@ docker compose --profile spark run --rm --no-deps spark python -m gridtelemetry.
 docker compose --profile spark run --rm --no-deps -e POSTGRES_DSN= spark python -m gridtelemetry.streaming.snapshot
 python scripts/build_site.py      # -> _site/index.html (add --run path/to/run.json for another run)
 ```
+
+## On AWS
+
+The same pipeline writes its Iceberg tables to **Amazon S3**, registered in the **AWS Glue Data Catalog**, and **Amazon Athena** reads them back. The [AWS workflow](.github/workflows/aws.yml) does it end to end and leaves nothing behind:
+
+1. `terraform apply` creates the lake: an S3 bucket, a Glue database and an Athena workgroup ([`infra/aws`](infra/aws/main.tf)).
+2. Simulator → Kafka → Spark Structured Streaming, with `ICEBERG_CATALOG=glue`: the tables are written to S3 and registered in Glue.
+3. Compaction: Iceberg's `rewrite_data_files` merges the small files each micro-batch leaves, then `expire_snapshots` ([`maintenance.py`](src/gridtelemetry/streaming/maintenance.py)).
+4. Athena, a different engine, counts the rows and checks them against the pipeline's numbers ([`athena_check.py`](scripts/athena_check.py)).
+5. `terraform destroy`, even when a step fails, then a check that the bucket, database and workgroup are gone.
+
+**Cost and safety.** A run costs a few cents: S3 and Athena for under an hour, Athena queries capped at 1 GB scanned. The bucket's objects expire after 3 days in case a run ever fails to clean up. GitHub authenticates with OIDC: no stored keys. The role it assumes can only touch this project's bucket, Glue database and Athena workgroup, and only from the `aws` environment, which needs the owner's approval for each run. The state bucket and that role are created once by [`infra/aws/bootstrap`](infra/aws/bootstrap/main.tf).
+
+**Kinesis.** [`kinesis.py`](src/gridtelemetry/kinesis.py) publishes the same messages to Amazon Kinesis Data Streams (`--transport kinesis`), keyed by substation so each one stays ordered on its shard, in PutRecords batches with retries for throttled records. Kinesis is not available on the AWS Free plan this project runs on, so it is tested against [moto](https://github.com/getmoto/moto), an open-source AWS emulator, not against real Kinesis.
 
 ## Data and standards
 

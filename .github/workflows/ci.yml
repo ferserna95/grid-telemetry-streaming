@@ -17,6 +17,20 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: pytest -q
 
+  terraform:
+    # The AWS stacks are formatted and valid (no AWS access: no backend, no credentials).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.10.5"
+      - run: terraform fmt -check -recursive infra/aws
+      - run: |
+          for d in infra/aws infra/aws/bootstrap; do
+            terraform -chdir=$d init -backend=false -input=false && terraform -chdir=$d validate
+          done
+
   integration:
     # Brings up the same Docker stack used locally and runs the end-to-end checks against it.
     runs-on: ubuntu-latest

@@ -101,8 +101,14 @@ def main() -> None:
                     help="simulated start time, ISO 8601 with offset (default: now, Colombia time)")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--events-per-hour", type=float, default=6.0)
+    ap.add_argument("--transport", choices=["kafka", "kinesis"], default="kafka",
+                    help="kinesis: streams grid-telemetry-<topic>, AWS credentials from the environment")
     a = ap.parse_args()
-    summary = publish(a.minutes, a.speed, a.start, a.seed, a.events_per_hour)
+    producer = None
+    if a.transport == "kinesis":
+        from gridtelemetry.kinesis import KinesisProducer
+        producer = KinesisProducer()
+    summary = publish(a.minutes, a.speed, a.start, a.seed, a.events_per_hour, producer=producer)
     print(json.dumps(summary, indent=2))
 
 
