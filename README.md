@@ -1,4 +1,4 @@
-# ⚡ Grid Telemetry Streaming
+# Grid Telemetry Streaming
 
 **Real-time telemetry for Colombia's power grid: a physics-based substation simulator, Kafka (local) and Kinesis (AWS) transport, and Spark Structured Streaming that detects grid events as they happen.**
 
