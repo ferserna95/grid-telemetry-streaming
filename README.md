@@ -11,16 +11,17 @@
 
 ```mermaid
 %%{init: {'theme': 'default'}}%%
-flowchart LR
-    XM["XM demand + CREG limits"] --> SIM["Substation simulator<br/>10 substations, 1 reading/s"]
-    SIM -- "JSON Schema contracts" --> K[("Kafka<br/>telemetry · ground-truth")]
-    SIM -. "same messages" .-> KIN[("Kinesis<br/>tested on moto")]
-    K --> SS["Spark Structured Streaming<br/>event-time windows, CREG rules"]
-    SS --> ICE[("Apache Iceberg<br/>local or S3 + Glue")]
-    SS --> AL[("Kafka: alerts")]
-    SS --> PG[("Postgres")] --> GF["Grafana, live"]
+flowchart TB
+    XM["XM demand · CREG limits"] --> SIM["Substation simulator<br/>10 substations, 1 reading/s"]
+    SIM -- "JSON Schema contracts" --> K[("Kafka")]
+    SIM -.-> KIN[("Kinesis<br/>tested on moto")]
+    K --> SS["Spark Structured Streaming<br/>event-time windows · CREG rules"]
+    SS --> ICE[("Iceberg tables<br/>local, or S3 + Glue")]
+    SS --> AL[("alerts topic")]
+    SS --> PG[("Postgres")]
     ICE --> ATH["Athena"]
-    ICE --> WEB["GitHub Pages dashboard,<br/>rebuilt weekly"]
+    ICE --> WEB["Weekly dashboard<br/>GitHub Pages"]
+    PG --> GF["Grafana, live"]
 ```
 
 * **Detection, measured against labels:** 221 of 221 injected grid events detected with no false alarm over 24 simulated hours; 77 % on a scenario built to break the rules, still with no false alarm ([details](#detection-quality)).
